@@ -1,0 +1,1073 @@
+<!doctype html>
+
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+        />
+
+        <!-- CSS -->
+        <link rel="stylesheet" href="../../reveal.js-master/dist/reset.css" />
+        <link rel="stylesheet" href="../../reveal.js-master/dist/reveal.css" />
+        <link
+            rel="stylesheet"
+            href="../../reveal.js-master/dist/theme/simple.css"
+        />
+        <link rel="stylesheet" href="./main.css" />
+
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="../fontawesome-free-web/css/all.min.css" />
+        <script
+            src="https://kit.fontawesome.com/29824876ec.js"
+            crossorigin="anonymous"
+        ></script>
+
+        <!-- MathJax version 3 -->
+        <script src="./mathjax_config.js" defer></script>
+        <script
+            id="MathJax-script"
+            defer
+            src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+        ></script>
+
+        <!-- Chart.js -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <!-- TikZJax -->
+        <link
+            rel="stylesheet"
+            type="text/css"
+            href="https://tikzjax.com/v1/fonts.css"
+        />
+        <script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script
+            async
+            src="https://www.googletagmanager.com/gtag/js?id=G-E28G7ESK53"
+        ></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+
+            gtag("config", "G-E28G7ESK53");
+        </script>
+
+        <!-- Theme used for syntax highlighted code -->
+        <link
+            rel="stylesheet"
+            href="../../reveal.js-master/dist/plugin/highlight/monokai.css"
+        />
+        <script src="../../reveal.js-master/dist/plugin/highlight.js"></script>
+    </head>
+
+    <body>
+        <div class="reveal">
+            <header id="info_header">
+                <div id="presentation_title">
+                    <h1>3T338 総合演習2 (2026年度)</h1>
+                </div>
+                <div id="presentation_date">
+                    <p>
+                        社会系シミュレーション (第4回) [<time
+                            datetime="2026-12-02"
+                            >2026-12-02</time
+                        >]
+                    </p>
+                </div>
+                <nav id="nav_slide">
+                    <p>
+                        <span id="nav_part1" class="nav_part">
+                            1. エージェントの行動変化</span
+                        ><span id="nav_part1-sub" class="sub-slide">
+                            (補足)</span
+                        >
+                        <span id="nav_part2" class="nav_part"
+                            ><i class="fas fa-chevron-right"></i> 2.
+                            課題について</span
+                        ><span id="nav_part2-sub" class="sub-slide">
+                            (補足)</span
+                        >
+                        <span id="nav_part3" class="nav_part"
+                            ><i class="fas fa-chevron-right"></i> 3. [補足]
+                            解析と可視化</span
+                        ><span id="nav_part3-sub" class="sub-slide">
+                            (補足)</span
+                        >
+                    </p>
+                </nav>
+
+                <div
+                    style="
+                        background-color: black;
+                        color: yellow;
+                        border: 1px solid yellow;
+                        position: absolute;
+                        top: 0;
+                        right: 0;
+                        width: 10%;
+                        padding: 0.5%;
+                        box-shadow: 0 0 10px yellow;
+                    "
+                    class="small"
+                >
+                    出席: ****
+                </div>
+            </header>
+
+            <footer id="info_footer">
+                <div id="presentation_speaker">
+                    <address>
+                        <i class="fas fa-microphone"></i>
+                        <a
+                            href="https://r-nakashima-geophysics.github.io"
+                            target="_blank"
+                            >中島 涼輔</a
+                        >
+                        (神戸大・シス情) [
+                        <i class="far fa-envelope"></i>
+                        <span id="mail_address"
+                            >r.nakashima.a10&nbsp;<i class="fas fa-at"></i
+                            >&nbsp;panda.kobe-u.ac.jp</span
+                        >
+                        ]
+                    </address>
+                </div>
+                <div id="poweredby">
+                    <p>
+                        Powered by&nbsp;
+                        <a href="https://revealjs.com" target="_blank"
+                            ><img
+                                src="https://static.slid.es/reveal/logo-v1/reveal-white-text.svg"
+                                alt="Powered by reveal.js"
+                                style="
+                                    height: 20px;
+                                    margin: 0 auto -7px 0;
+                                    padding: 0;
+                                "
+                                class="demo-logo"
+                        /></a>
+                        /
+                        <a href="https://www.mathjax.org" target="_blank"
+                            ><img
+                                title="Powered by MathJax"
+                                src="https://www.mathjax.org/badge/mj_logo.png"
+                                alt="Powered by MathJax"
+                                style="
+                                    height: 20px;
+                                    margin: 0 auto -10px 0;
+                                    padding: 0;
+                                "
+                        /></a>
+                        /
+                        <!-- <a href="https://tikzjax.com" target="_blank"
+                            >TikZJax</a
+                        >
+                        / -->
+                        <a href="https://fontawesome.com" target="_blank">
+                            Font Awesome
+                            <i class="fa-solid fa-font-awesome"></i>
+                        </a>
+                        <!-- /
+                        <a href="https://www.chartjs.org"
+                            >Chart.js
+                            <img
+                                src="https://www.chartjs.org/img/chartjs-logo.svg"
+                                style="
+                                    height: 25px;
+                                    margin: 0 auto -5px 0;
+                                    padding: 0;
+                                "
+                        /></a> -->
+                    </p>
+                </div>
+            </footer>
+
+            <div class="slides">
+                <section data-state="top-slide">
+                    <p>2026年度</p>
+                    <h2 class="r-fit-text">
+                        総合演習2<br />
+                        社会系シミュレーション<br />
+                        (第4回)
+                    </h2>
+                    <p>
+                        <i class="fas fa-microphone"></i> 中島 涼輔
+                        (システム情報)<br />
+                        <i class="fas fa-at"></i> NSSOL Lab.<br />
+                        2026/12/02
+                    </p>
+                </section>
+
+                <section data-state="part1">
+                    <h2>前回の復習</h2>
+                    <ul>
+                        <li>
+                            前回は, SIR モデル +
+                            可動エージェントシミュレーションの最小構成までを実装した
+                            <div class="flex-box">
+                                <div style="width: 65%">
+                                    <ul>
+                                        <li>
+                                            エージェントは感染状態
+                                            ($\textcolor{blue}{S},
+                                            \textcolor{red}{I},
+                                            \textcolor{green}{R}$)
+                                            のいずれかをもつ
+                                        </li>
+                                        <li>
+                                            エージェントはランダムに移動し,
+                                            範囲外に出たら範囲内に戻す処理をする
+                                        </li>
+                                        <li>
+                                            <span style="color: blue"
+                                                >感受性者</span
+                                            >
+                                            $\textcolor{blue}{S}$ の近くに
+                                            <span style="color: red"
+                                                >感染者</span
+                                            >
+                                            $\textcolor{red}{I}$ がいると,
+                                            確率的に感染する
+                                        </li>
+                                        <li>
+                                            一定の時間ステップが経過すると回復する
+                                            (<span style="color: red"
+                                                >感染者</span
+                                            >
+                                            $\textcolor{red}{I} \to$
+                                            <span style="color: green"
+                                                >回復者</span
+                                            >
+                                            $\textcolor{green}{R}$)
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div style="width: 35%">
+                                    <figure>
+                                        <img
+                                            src="./fig/social_4th_sir.webp"
+                                            alt="SIR モデルの可動エージェントシミュレーション"
+                                            data-preview-image
+                                        />
+                                    </figure>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="fragment">
+                            今回は, エージェントに<strong class="alert"
+                                >行動変化</strong
+                            >を組み込むことで,
+                            より現実の社会システムに近いシミュレーションを目指す
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>エージェントの行動変化</h2>
+                    <ul>
+                        <li>
+                            <strong class="alert">確率</strong
+                            >に起因する行動変化
+                            <ul>
+                                <li class="fragment">
+                                    例: どこへ移動するかを確率的に決める
+                                </li>
+                                <li class="fragment">
+                                    例: どの交通手段で移動するかを確率的に決める
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong class="alert">状態 (内部パラメータ)</strong>
+                            に起因する行動変化
+                            <ul>
+                                <li class="fragment">
+                                    例: 感染したら外出が禁止される
+                                    <span class="small">(agent.status)</span>
+                                </li>
+                                <li class="fragment">
+                                    例: 特定の区画への出入りが制限される
+                                    <span class="small"
+                                        >(agent.x, agent.y)</span
+                                    >
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong class="alert">時間・外部刺激</strong
+                            >に起因する行動変化
+                            <ul>
+                                <li class="fragment">
+                                    例: 休日は特定の場所に人が集まりやすい
+                                </li>
+                                <li class="fragment">
+                                    例:
+                                    シミュレーションの途中に外出自粛政策が施行される
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong class="alert"
+                                >他エージェントとの相互作用</strong
+                            >に起因する行動変化
+                            <ul>
+                                <li class="fragment">
+                                    例: 人が多い場所を避けるように移動する
+                                </li>
+                                <li class="fragment">
+                                    例:
+                                    周囲にマスク着用者が多い場合は自分もマスクを着用する
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>二項 (多項) ロジットモデル</h2>
+                    <ul>
+                        <li>
+                            <strong class="alert">確率</strong
+                            >に起因する行動変化を表現するモデルの 1 つ
+                        </li>
+                        <li class="fragment">
+                            例えば, 人は外出する時もあれば, 家にいる時もある
+                            <ul>
+                                <li>
+                                    その意思決定は本来様々なものごと
+                                    (予定や天気, 体調など) に依存するが,
+                                    それを確率的なモデルで模擬する
+                                </li>
+                                <li class="fragment">
+                                    行動の選択肢: 移動する ($i=1$), 移動しない
+                                    ($i=2$)
+                                </li>
+                                <li class="fragment">
+                                    このとき, 行動 $i$ をする確率を
+                                    \[P_i=\dfrac{\exp(U_i)}{\sum_{k=1}^2\exp(U_k)}\quad(i=1,2)\]
+                                    とする. ここで, $U_i$ は行動 $i$
+                                    についての効用関数と呼ばれる量
+                                    \[U_i=(\text{行動 $i$ のメリット})-(
+                                    \text{行動 $i$ のコスト・デメリット})\]
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            効用関数 $U_i$ は一般にパラメータに依存する
+                            <ul>
+                                <li>
+                                    例えば,
+                                    エージェントの感染状態に応じて値を変化させてもよい
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>準備</h2>
+                    <div class="flex-box">
+                        <ul>
+                            <li>
+                                GitHub (<a
+                                    href="https://github.com/r-nakashima-geophysics/2026-sogoenshu2"
+                                    target="_blank"
+                                    >https://github.com/r-nakashima-geophysics/2026-sogoenshu2</a
+                                >) にアップロードしている social_4th_sir.ipynb
+                                をダウンロードしてください
+                                <ul>
+                                    <li>
+                                        git pull でも可
+                                        <pre><code class="language-sh">git remote -v # リモートリポジトリ (origin) の確認
+git pull origin main</code></pre>
+                                    </li>
+                                    <li
+                                        class="fragment"
+                                        style="margin-right: 35%"
+                                        data-fragment-index="1"
+                                    >
+                                        このプログラムコードには, 感染状態の伝播
+                                        (<span style="color: blue"
+                                            >感受性者</span
+                                        >
+                                        $\textcolor{blue}{S} \to$
+                                        <span style="color: red">感染者</span>
+                                        $\textcolor{red}{I}$) と回復 (<span
+                                            style="color: red"
+                                            >感染者</span
+                                        >
+                                        $\textcolor{red}{I} \to$
+                                        <span style="color: green">回復者</span>
+                                        $\textcolor{green}{R}$)
+                                        が実装されています
+                                    </li>
+                                    <li
+                                        class="fragment"
+                                        data-fragment-index="1"
+                                    >
+                                        実行できるかを確認してください
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <figure
+                            class="fragment"
+                            data-fragment-index="1"
+                            style="
+                                position: absolute;
+                                right: 0;
+                                bottom: -10%;
+                                width: 30%;
+                            "
+                        >
+                            <img
+                                src="./fig/social_4th_sir.webp"
+                                alt="SIR モデルの可動エージェントシミュレーション"
+                                data-preview-image
+                            />
+                        </figure>
+                    </div>
+                </section>
+
+                <section data-state="part1">
+                    <h2>演習</h2>
+
+                    <ul>
+                        <li>
+                            <b>[演習4-1]</b>
+                            二項ロジットモデルを用いて, エージェントが移動する
+                            or 移動しないの意思決定を social_4th_sir.ipynb
+                            に実装してください
+                            <ul>
+                                <li>
+                                    ただし, 効用関数 $U_i$ (移動する: $i=1$,
+                                    移動しない: $i=2$)
+                                    は感染状態に応じて異なる値をとることにします
+                                </li>
+                                <li>
+                                    <span style="color: blue">感受性者</span
+                                    >は移動すると自分が感染してしまうリスクがある
+                                </li>
+                                <li>
+                                    <span style="color: red">感染者</span
+                                    >は移動が禁止されている
+                                    (たまにルールを破って移動)
+                                </li>
+                                <li>
+                                    <span style="color: green">回復者</span
+                                    >は移動しても自分が感染するリスクはない
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="flex-box">
+                        <div style="width: 70%" class="small">
+                            <table>
+                                <caption>
+                                    効用関数の値の例
+                                </caption>
+                                <tr>
+                                    <th>感染状態</th>
+                                    <th>$U_1$ (移動する)</th>
+                                    <th>$U_2$ (移動しない)</th>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span style="color: blue"
+                                            >感受性者</span
+                                        >
+                                    </td>
+                                    <td>$8$</td>
+                                    <td>$5$</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span style="color: red">感染者</span>
+                                    </td>
+                                    <td>$0$</td>
+                                    <td>$8$</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <span style="color: green">回復者</span>
+                                    </td>
+                                    <td>$10$</td>
+                                    <td>$0$</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div style="width: 30%">
+                            <figure>
+                                <img
+                                    src="./fig/social_4th_sir_answer1.webp"
+                                    alt="二項ロジットモデルを用いた SIR モデルの可動エージェントシミュレーション"
+                                    data-preview-image
+                                />
+                            </figure>
+                        </div>
+                    </div>
+                </section>
+
+                <section data-state="part1">
+                    <div class="flex-box">
+                        <div style="width: 70%">
+                            <h2>ソーシャルフォースモデル</h2>
+                            <ul>
+                                <li>
+                                    「人が多い場所を避けるように移動する」というような行動変化を実装するための方法の
+                                    1 つとして, ソーシャルフォースモデル (<a
+                                        href="https://arxiv.org/abs/cond-mat/9805244"
+                                        target="_blank"
+                                        >arXiv:cond-mat/9805244</a
+                                    >) がある
+                                    <ul
+                                        class="fragment"
+                                        data-fragment-index="1"
+                                    >
+                                        <li>
+                                            エージェント間に反発力をはたらかせると,
+                                            密集を避けるような移動が表現できる.
+                                            例えば, クーロン力を参考にすると
+                                            \[\begin{aligned} \Updelta x &=
+                                            v_{x, \text{random}} + \sum_{i\neq
+                                            \text{self}}k\frac{1}{r_i^2}\frac{x
+                                            - x_i}{r_i} \\ \Updelta y &= v_{y,
+                                            \text{random}} + \sum_{i\neq
+                                            \text{self}}k\frac{1}{r_i^2}\frac{y
+                                            - y_i}{r_i} \\ \end{aligned}\]
+                                            ここで, $r_i=\sqrt{(x - x_i)^2 + (y
+                                            - y_i)^2}$
+                                            は他のエージェントとの距離
+                                        </li>
+                                        <li>
+                                            実装例は social_4th_sir_force.ipynb
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        <div style="width: 30%">
+                            <figure>
+                                <img
+                                    src="./fig/social_4th_sir_force_no_repulsion.webp"
+                                    alt="ソーシャルフォースモデルを用いた可動エージェントシミュレーション (反発なし)"
+                                    data-preview-image
+                                />
+                                <figcaption
+                                    class="fragment"
+                                    data-fragment-index="1"
+                                >
+                                    $k=0$ (反発なし)
+                                </figcaption>
+                            </figure>
+                            <figure>
+                                <img
+                                    src="./fig/social_4th_sir_force_repulsion.webp"
+                                    alt="ソーシャルフォースモデルを用いた可動エージェントシミュレーション (反発あり)"
+                                    data-preview-image
+                                />
+                                <figcaption
+                                    class="fragment"
+                                    data-fragment-index="1"
+                                >
+                                    $k=4\cdot10^{-4}$ (反発あり)
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </section>
+
+                <section data-state="part1">
+                    <h2>演習</h2>
+                    <div class="flex-box">
+                        <div style="width: 60%">
+                            <ul>
+                                <li>
+                                    <b>[演習4-2]</b>
+                                    ソーシャルフォースモデルを参考にして,
+                                    「休日は特定の場所 (中心街)
+                                    に人が集まりやすい」という行動変化を
+                                    social_4th_sir.ipynb
+                                    <span class="small"
+                                        >(演習4-1を実装済みのものでも,
+                                        未実装のものでもどちらでもよい)</span
+                                    >
+                                    に実装してください
+                                    <ul>
+                                        <li>
+                                            ただし, $1000\leq
+                                            \text{time$\,\,$step}\leq 2000$
+                                            が休日だとする
+                                        </li>
+                                        <li>中心街の座標は $(x, y)=(5, 5)$</li>
+                                        <li>
+                                            簡単のため,
+                                            休日は全てのエージェントが中心街付近に集まるものとする
+                                        </li>
+                                        <li>
+                                            休日明けにエージェントが通常の位置へ戻る効果も無視する
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        <div style="width: 40%">
+                            <figure>
+                                <img
+                                    src="./fig/social_4th_sir_answer2.webp"
+                                    alt="ソーシャルフォースモデルを用いた可動エージェントシミュレーション"
+                                    data-preview-image
+                                />
+                            </figure>
+                        </div>
+                    </div>
+                </section>
+
+                <section data-state="part2">
+                    <h2>[再掲] 課題について</h2>
+                    <ul>
+                        <li>
+                            中島担当分 (社会系シミュレーション後半(第3・4回) +
+                            マクロ系シミュレーション; 総合演習2の50/100点)
+                            の課題は<strong class="important">加点方式</strong
+                            >で採点します
+                            <ul>
+                                <li>
+                                    各回ごとに<strong class="alert"
+                                        >小課題</strong
+                                    >を, 社会系とマクロ系の第4回に<strong
+                                        class="alert"
+                                        >最終課題</strong
+                                    >を設定しますが,
+                                    全ての課題を提出する必要はありません
+                                </li>
+                                <li>
+                                    自分ができそうな課題を選択し,
+                                    他の授業の忙しさを加味して戦略的に提出して構いません
+                                </li>
+                                <li>
+                                    小課題を提出せずに最終課題のみ提出する,
+                                    またはその逆もアリです
+                                </li>
+                                <li>
+                                    課題を過剰に提出してもらっても構いませんが,
+                                    点数に上限があります (社会系後半: 17点,
+                                    マクロ系: 33点)
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            レポートは $\LaTeX$ や Microsoft Word などで作成し,
+                            <strong class="important">PDF 形式</strong
+                            >に変換してから BEEF+ に提出してください
+                            <ul>
+                                <li>
+                                    どの課題かわかるように課題番号を明記してください
+                                </li>
+                                <li>
+                                    「短めのレポート」とは,
+                                    文章や数式・図表を合わせて 0.5〜3
+                                    ページくらいをイメージしています
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>[再掲] 生成AI使用ポリシー</h2>
+                    <ul>
+                        <li>
+                            学部低学年の授業では, (生成AIの力を借りずとも)
+                            理工系・情報系人材が身につけておくべき最低限の知識や能力を修得しました
+                        </li>
+                        <li>
+                            今後は, 生成AIを<strong class="alert"
+                                ><u>適切に</u>使いこなす</strong
+                            >能力も重要になります
+                        </li>
+                        <li>
+                            中島担当分の課題でも生成AIを活用することを<strong
+                                class="important"
+                                >強く推奨します</strong
+                            >
+                            <ul class="small">
+                                <li>
+                                    作成した文章の校正 /
+                                    箇条書きにしたものを文章にしてもらう
+                                </li>
+                                <li>
+                                    手書きの数式をスキャンして $\LaTeX$
+                                    形式に変換 / 式変形の検算
+                                </li>
+                                <li>
+                                    知らなかった・忘れてしまった知識を教えてもらう
+                                    / アイデア出し / 壁打ち
+                                </li>
+                                <li>
+                                    プログラムコードのデバッグやレビュー&emsp;&emsp;など
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            レポートには必ず, 使用した<strong class="alert"
+                                >生成AIモデル</strong
+                            >とその<strong class="alert">用途</strong
+                            >を明記してください (例: 文章校正のため Claude Haiku
+                            5.5 を使用)
+                            <ul>
+                                <li>
+                                    記載がなければ減点します.
+                                    生成AIを使う必要がなかった場合はそのことを明記してください
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            生成AIの出力内容は, 必ず<strong class="important"
+                                >確認・吟味</strong
+                            >してください
+                            <ul>
+                                <li>
+                                    ハルシネーションが含まれている /
+                                    抽象的で内容が薄い文章が続く /
+                                    数式や文が不自然に崩れている等の場合は減点の可能性あり
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>社会系シミュレーション最終課題(1)</h2>
+                    <ul>
+                        <li>
+                            <b>[課題4-1]</b>
+                            この講義資料内の演習4-1の実装を行うために必要な処理手順を説明した短めのレポートを作成してください.
+                            そのレポートには,
+                            配布プログラムコードのどこにどのような変更を加える必要があるかを示したコード断片
+                            (スクリーンショット可) を含めてください [5点]
+                        </li>
+                        <li>
+                            <b>[課題4-2]</b>
+                            この講義資料内の演習4-2の実装を行うために必要な処理手順を説明した短めのレポートを作成してください.
+                            そのレポートには,
+                            配布プログラムコードのどこにどのような変更を加える必要があるかを示したコード断片
+                            (スクリーンショット可) を含めてください [5点]
+                        </li>
+                        <li>
+                            <b>[課題4-3]</b>
+                            エージェントが距離 $d$
+                            だけ離れた目的地へ移動する際に,
+                            どの交通手段を選ぶかの意思決定を多項ロジットモデルで表現したい.
+                            ある交通手段 $i$ について,
+                            そのエージェントのその手段に対する好みを $\alpha_i$,
+                            移動速度を $v_i$, 単位距離あたりのコストを $c_i$,
+                            単位距離あたりの体力消費を $e_i$ とすると,
+                            その交通手段 $i$ についての効用関数 $U_i$
+                            はどのような形で書けそうか簡単に説明してください
+                            (必要であれば追加でパラメータを導入してもよい) [3点]
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>社会系シミュレーション最終課題(2)</h2>
+                    <ul>
+                        <li>
+                            <b>[課題4-4]</b>
+                            標準的なソーシャルフォースモデルでは,
+                            以下のような運動方程式が用いられます
+                            \[\frac{\upd^2\bm{r}}{\upd t^2} =
+                            \frac{1}{T}\left(V\frac{\bm{r}_\text{goal}-\bm{r}}{|\bm{r}_\text{goal}-\bm{r}|}-\frac{\upd\bm{r}}{\upd
+                            t}\right) + \sum_{i\neq
+                            \text{self}}K\frac{\bm{r}-\bm{r}_i}{|\bm{r}-\bm{r}_i|}
+                            \exp\left(-\frac{|\bm{r}-\bm{r}_i|}{L}\right) \]
+                            ここで, $\bm{r}$ はエージェントの位置ベクトル,
+                            $\bm{r}_\text{goal}$ は目的地の位置ベクトル,
+                            $\bm{r}_i$ は他のエージェントや障害物の位置ベクトル,
+                            $T, V, K, L$ は正の定数です.
+                            右辺第一項はエージェントが目的地に向かおうとする効果,
+                            右辺第二項は他のエージェントや障害物からの反発効果を表します<br />
+                            <ol>
+                                <li>
+                                    右辺第一項の数式でそのような効果を表現できる理由を簡単に説明してください
+                                    [3点]
+                                </li>
+                                <li>
+                                    反発効果にクーロン力ではなく指数関数を用いることで,
+                                    遠方のエージェントや障害物からの影響はどう変化するかを簡単に説明してください
+                                    [3点]
+                                </li>
+                            </ol>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>社会系シミュレーション最終課題(3)</h2>
+                    <ul>
+                        <li>
+                            <b>[課題4-5]</b>
+                            理学部物理学科から工学部情報知能工学科へ転学したたかしくんは,
+                            物理の授業で学んだイジングモデルや蔵本モデル,
+                            ヴィチェックモデルなどが社会システムにおける同調圧力を表現するのに利用できるのではないかと考えた.
+                            以下についてまとめた短めのレポートを作成してください<br />
+                            <ol>
+                                <li>
+                                    上記からモデルを 1 つ選び,
+                                    そのモデルが表す自然現象とモデルを記述する数式について簡単に説明してください
+                                    [3点]
+                                </li>
+                                <li>
+                                    そのモデルがどのような社会システムの現象を模擬できそうかアイデアを出してみてください.
+                                    モデルを記述する数式に含まれる変数やパラメータを,
+                                    社会システムにおける効果や数値にどのように読み替えられそうか考えてみてください
+                                    [5点]
+                                </li>
+                                <li>
+                                    そのモデルで社会システムの現象を模擬するときの限界
+                                    (実際の社会システムでは生じる効果を,
+                                    そのモデルでは表現できない部分があるなど)
+                                    について考えてみてください [3点]
+                                </li>
+                            </ol>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>社会系シミュレーション最終課題(4)</h2>
+                    <ul>
+                        <li>
+                            <b>[課題4-6]</b>
+                            この課題は各自で補足資料を確認した上で取り組んでください
+                            <ul>
+                                <li>
+                                    何らかの指標を可視化するとき,
+                                    その指標が取りうる値の範囲を知っておくと,
+                                    より見やすいグラフを作成できます
+                                    (カラーバーの範囲指定など). SIR
+                                    モデルにおいて $0\leq 4IS/N^2\leq 1$
+                                    となることを示してください [3点]
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            社会系シミュレーション最終課題の<strong
+                                class="important"
+                                >提出締切: 2026/12/31 23:59</strong
+                            >
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part3">
+                    <h2 class="r-fit-text">補足資料</h2>
+                </section>
+
+                <section data-state="part3">
+                    <h2>シミュレーション結果の解析と可視化</h2>
+                    <div class="flex-box">
+                        <div style="width: 70%">
+                            <ul>
+                                <li>
+                                    ここまでで SIR モデル +
+                                    可動エージェントのシミュレーションが完成した
+                                </li>
+                                <li>
+                                    次に, シミュレーション結果を使って,
+                                    政策決定に役立てることを考える
+                                    <ul>
+                                        <li class="fragment">
+                                            単にシミュレーションを実行するだけでは,
+                                            合意形成につなげることは難しい
+                                        </li>
+                                        <li class="fragment">
+                                            政策の効果などの定量的な評価が必要
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        <div style="width: 30%">
+                            <figure>
+                                <img
+                                    src="./fig/social_4th_sir.webp"
+                                    alt="SIR モデルの可動エージェントシミュレーション"
+                                    data-preview-image
+                                />
+                            </figure>
+                        </div>
+                    </div>
+                    <ul class="fragment">
+                        <li>
+                            <strong class="alert">どんな目的</strong
+                            >でシミュレーションを行うのか
+                            <ul>
+                                <li>
+                                    その目的を達成するためには,
+                                    <strong class="alert"
+                                        >どのような客観的指標</strong
+                                    >を観察・比較すればよいか
+                                </li>
+                                <li>
+                                    その指標を可視化するためには,
+                                    <strong class="alert"
+                                        >どのようなグラフ</strong
+                                    >が効果的か
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part3">
+                    <h2>
+                        例1)
+                        <span class="question"> 薬の生産量は十分か ?</span>
+                    </h2>
+                    <ul>
+                        <li>
+                            例えば, 感染者は 1 ステップあたり $c$
+                            個の薬を消費するとする
+                        </li>
+                        <li>
+                            製薬会社は 1 ステップあたり $p$
+                            個の薬を生産できるが,
+                            新たな装置を導入すれば増産できる.
+                            いつまでに導入の判断をすればよいか
+                            <ul>
+                                <li class="fragment" data-fragment-index="1">
+                                    <span style="color: red">感染者の総数</span
+                                    >をモニタリングすれば,
+                                    薬の必要数を算出できる
+                                </li>
+                                <li class="fragment" data-fragment-index="1">
+                                    もしくは,
+                                    シミュレーションの中で薬の在庫数を直接計算しても良い
+                                </li>
+                                <li class="fragment" data-fragment-index="1">
+                                    より実用的には,
+                                    試行のばらつきを統計的に処理する必要あり
+                                </li>
+                                <figure
+                                    class="fragment"
+                                    data-fragment-index="1"
+                                >
+                                    <img
+                                        src="./fig/social_4th_viz1.webp"
+                                        alt="SIR モデルの可動エージェントシミュレーションと時系列プロット"
+                                        style="width: 70%; margin-left: -1%"
+                                        data-preview-image="./fig/social_4th_viz1.webp"
+                                    />
+                                    <figcaption
+                                        class="black"
+                                        style="
+                                            position: absolute;
+                                            top: 8%;
+                                            right: 0;
+                                        "
+                                    >
+                                        時系列プロットなどが有効<br />
+                                        (実装例は<br />social_4th_viz1.ipynb)
+                                    </figcaption>
+                                </figure>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part3" data-auto-animate>
+                    <h2 class="r-fit-text">
+                        例2)
+                        <span class="question">
+                            優先して感染対策すべき区画はどこか ?</span
+                        >
+                    </h2>
+                    <ul>
+                        <li>
+                            領域全体を複数の区画に分割し, $i$ 番目の区画の<span
+                                style="color: blue"
+                                >感受性者数</span
+                            >を $\color{blue}{S_i}$,
+                            <span style="color: red">感染者数</span>を
+                            $\color{red}{I_i}$,
+                            <span style="color: green">回復者数</span>を
+                            $\color{green}{R_i}$ とする ($N_i \equiv S_i + I_i +
+                            R_i$)
+                        </li>
+                        <li>
+                            各区画内では, およそシステムダイナミクスの式
+                            ($\dfrac{\upd I_i}{\upd t} = \beta \dfrac{I_i}{N_i}
+                            S_i - \gamma I_i $) に従っていると予想して,
+                            新規感染の発生の指標として $4I_iS_i/N_i^2$
+                            という量をモニタリングしてみる
+                        </li>
+                        <figure class="fragment">
+                            <img
+                                src="./fig/social_4th_sir_viz2.webp"
+                                alt="SIR モデルの可動エージェントシミュレーションとヒートマップ"
+                                style="width: 70%"
+                                data-preview-image="./fig/social_4th_sir_viz2.webp"
+                            />
+                            <figcaption
+                                class="black"
+                                style="position: absolute; top: 25%; right: 2%"
+                            >
+                                ヒートマップなどが有効<br />
+                                (実装例は<br />social_4th_viz2.ipynb)
+                            </figcaption>
+                        </figure>
+                    </ul>
+                </section>
+
+                <section data-state="part3" data-auto-animate>
+                    <h2 class="r-fit-text">
+                        例2)
+                        <span class="question">
+                            優先して感染対策すべき区画はどこか ?</span
+                        >
+                    </h2>
+                    <ul>
+                        <li>
+                            ただし,
+                            可視化する指標によって最善だと判断される政策が変わってしまう場合があることに注意
+                            <ul>
+                                <li class="fragment" data-fragment-index="1">
+                                    $4I_iS_i/N_i^2$ と $I_i/N_i$ では,
+                                    優先すべき区画が変わる可能性がある
+                                </li>
+                                <li class="fragment" data-fragment-index="2">
+                                    さらに, どちらの指標も $N_i$
+                                    で規格化しているため,
+                                    人数の情報は失われていることに注意
+                                </li>
+                            </ul>
+                        </li>
+                        <figure class="fragment" data-fragment-index="1">
+                            <img
+                                src="./fig/social_4th_sir_viz3.webp"
+                                alt="SIR モデルの可動エージェントシミュレーションとヒートマップ"
+                                data-preview-image="./fig/social_4th_sir_viz3.webp"
+                            />
+                            <figcaption>
+                                実装例は social_4th_viz3.ipynb
+                            </figcaption>
+                        </figure>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <script src="../../reveal.js-master/dist/reveal.js"></script>
+        <!-- <script src="../../reveal.js-master/dist/plugin/zoom.js"></script> -->
+        <script src="./main.js"></script>
+        <script src="./sub.js"></script>
+    </body>
+</html>
