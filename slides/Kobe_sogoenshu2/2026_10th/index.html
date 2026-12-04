@@ -1,0 +1,1453 @@
+<!doctype html>
+
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+        />
+
+        <!-- CSS -->
+        <link rel="stylesheet" href="../../reveal.js-master/dist/reset.css" />
+        <link rel="stylesheet" href="../../reveal.js-master/dist/reveal.css" />
+        <link
+            rel="stylesheet"
+            href="../../reveal.js-master/dist/theme/simple.css"
+        />
+        <link rel="stylesheet" href="./main.css" />
+
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="../fontawesome-free-web/css/all.min.css" />
+        <script
+            src="https://kit.fontawesome.com/29824876ec.js"
+            crossorigin="anonymous"
+        ></script>
+
+        <!-- MathJax version 3 -->
+        <script src="./mathjax_config.js" defer></script>
+        <script
+            id="MathJax-script"
+            defer
+            src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+        ></script>
+
+        <!-- Chart.js -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <!-- TikZJax -->
+        <link
+            rel="stylesheet"
+            type="text/css"
+            href="https://tikzjax.com/v1/fonts.css"
+        />
+        <script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script
+            async
+            src="https://www.googletagmanager.com/gtag/js?id=G-E28G7ESK53"
+        ></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+
+            gtag("config", "G-E28G7ESK53");
+        </script>
+
+        <!-- Theme used for syntax highlighted code -->
+        <link
+            rel="stylesheet"
+            href="../../reveal.js-master/dist/plugin/highlight/monokai.css"
+        />
+        <script src="../../reveal.js-master/dist/plugin/highlight.js"></script>
+    </head>
+
+    <body>
+        <div class="reveal">
+            <header id="info_header">
+                <div id="presentation_title">
+                    <h1>3T338 総合演習2 (2026年度)</h1>
+                </div>
+                <div id="presentation_date">
+                    <p>
+                        マクロ系シミュレーション (第1回) [<time
+                            datetime="2026-12-09"
+                            >2026-12-09</time
+                        >]
+                    </p>
+                </div>
+                <nav id="nav_slide">
+                    <p>
+                        <span id="nav_part1" class="nav_part"> 1. 概要</span
+                        ><span id="nav_part1-sub" class="sub-slide">
+                            (補足)</span
+                        >
+                        <span id="nav_part2" class="nav_part"
+                            ><i class="fas fa-chevron-right"></i> 2.
+                            偏微分方程式の数値解法</span
+                        ><span id="nav_part2-sub" class="sub-slide">
+                            (補足)</span
+                        >
+                        <span id="nav_part3" class="nav_part"
+                            ><i class="fas fa-chevron-right"></i> 3.
+                            課題について</span
+                        ><span id="nav_part3-sub" class="sub-slide">
+                            (補足)</span
+                        >
+                        <span id="nav_part4" class="nav_part"
+                            ><i class="fas fa-chevron-right"></i> 4. [補足]
+                            偏微分方程式の数値解法</span
+                        ><span id="nav_part4-sub" class="sub-slide">
+                            (補足)</span
+                        >
+                    </p>
+                </nav>
+
+                <div
+                    style="
+                        background-color: black;
+                        color: yellow;
+                        border: 1px solid yellow;
+                        position: absolute;
+                        top: 0;
+                        right: 0;
+                        width: 10%;
+                        padding: 0.5%;
+                        box-shadow: 0 0 10px yellow;
+                    "
+                    class="small"
+                >
+                    出席: ****
+                </div>
+            </header>
+
+            <footer id="info_footer">
+                <div id="presentation_speaker">
+                    <address>
+                        <i class="fas fa-microphone"></i>
+                        <a
+                            href="https://r-nakashima-geophysics.github.io"
+                            target="_blank"
+                            >中島 涼輔</a
+                        >
+                        (神戸大・シス情) [
+                        <i class="far fa-envelope"></i>
+                        <span id="mail_address"
+                            >r.nakashima.a10&nbsp;<i class="fas fa-at"></i
+                            >&nbsp;panda.kobe-u.ac.jp</span
+                        >
+                        ]
+                    </address>
+                </div>
+                <div id="poweredby">
+                    <p>
+                        Powered by&nbsp;
+                        <a href="https://revealjs.com" target="_blank"
+                            ><img
+                                src="https://static.slid.es/reveal/logo-v1/reveal-white-text.svg"
+                                alt="Powered by reveal.js"
+                                style="
+                                    height: 20px;
+                                    margin: 0 auto -7px 0;
+                                    padding: 0;
+                                "
+                                class="demo-logo"
+                        /></a>
+                        /
+                        <a href="https://www.mathjax.org" target="_blank"
+                            ><img
+                                title="Powered by MathJax"
+                                src="https://www.mathjax.org/badge/mj_logo.png"
+                                alt="Powered by MathJax"
+                                style="
+                                    height: 20px;
+                                    margin: 0 auto -10px 0;
+                                    padding: 0;
+                                "
+                        /></a>
+                        /
+                        <!-- <a href="https://tikzjax.com" target="_blank"
+                            >TikZJax</a
+                        >
+                        / -->
+                        <a href="https://fontawesome.com" target="_blank">
+                            Font Awesome
+                            <i class="fa-solid fa-font-awesome"></i>
+                        </a>
+                        <!-- /
+                        <a href="https://www.chartjs.org"
+                            >Chart.js
+                            <img
+                                src="https://www.chartjs.org/img/chartjs-logo.svg"
+                                style="
+                                    height: 25px;
+                                    margin: 0 auto -5px 0;
+                                    padding: 0;
+                                "
+                        /></a> -->
+                    </p>
+                </div>
+            </footer>
+
+            <div class="slides">
+                <section data-state="top-slide">
+                    <p>2026年度</p>
+                    <h2 class="r-fit-text">
+                        総合演習2<br />
+                        マクロ系シミュレーション<br />
+                        (第1回)
+                    </h2>
+                    <p>
+                        <i class="fas fa-microphone"></i> 中島 涼輔
+                        (システム情報)<br />
+                        <i class="fas fa-at"></i> NSSOL Lab.<br />
+                        2026/12/09
+                    </p>
+                </section>
+
+                <section data-state="part1">
+                    <h2>マクロ系シミュレーションの対象</h2>
+                    <ul>
+                        <li>マクロ (巨視的) &gt; メソ &gt; ミクロ (微視的)</li>
+                        <li class="fragment">
+                            製品・機械などの性能評価, 自然災害の予測 etc.
+                            <ul>
+                                <li>
+                                    実験するのにはコストがかかる or
+                                    そもそも実験できない<br />
+                                    &rarr;
+                                    <strong class="important"
+                                        >計算機シミュレーション</strong
+                                    >
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            原子・分子の挙動をすべてシミュレーションすれば可能？
+                            <ul>
+                                <li>
+                                    $10^{23}$ 個オーダー以上の計算が必要 (無理)
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            物質を構成する粒をすべて追跡することはあきらめて,
+                            その統計量だけで現象を理解: マクロ系の物理学
+                            <ul>
+                                <li>
+                                    <strong class="alert">熱力学</strong>: 温度,
+                                    圧力, 濃度 etc.
+                                </li>
+                                <li>
+                                    <strong class="alert">連続体力学</strong>
+                                    (<strong class="alert">流体力学</strong>,
+                                    <strong class="alert">固体力学</strong>):
+                                    流れ, 変形, 音 etc.
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            時刻 $t$ における, 位置 $\bm{x}$ らへんの物理量 ($t$
+                            と $\bm{x}$ の関数; 場)
+                            <ul>
+                                <li>
+                                    <strong class="important"
+                                        >偏微分方程式</strong
+                                    >
+                                    (分布定数モデル) で記述
+                                </li>
+                            </ul>
+
+                            <ul>
+                                <li>
+                                    <strong class="alert">電磁気学</strong
+                                    >も場を扱うので,
+                                    似た方法でシミュレーション可
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>偏微分方程式の復習</h2>
+                    <ul>
+                        <li>
+                            偏微分方程式:
+                            複数個の独立変数に依存する未知関数の偏微分を含む方程式
+                            &harr; 常微分方程式
+                        </li>
+                        <li class="fragment">
+                            特に, 2階の線形偏微分方程式は応用例が多く,
+                            基本的かつ重要
+                        </li>
+                        <li class="fragment">
+                            2階の線形偏微分方程式の分類 ($\phi$
+                            を未知関数とする)
+                            <ul>
+                                <li>
+                                    <strong class="alert">楕円型</strong>
+                                    <span class="small" style="color: gray"
+                                        >(cf. 楕円の式:
+                                        $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$)</span
+                                    ><br />
+                                    例) ポアソン方程式 (ラプラス方程式)
+                                    <span class="small"
+                                        >$\dfrac{\uppartial^2
+                                        \phi(x,y)}{\uppartial
+                                        x^2}+\dfrac{\uppartial^2
+                                        \phi(x,y)}{\uppartial y^2}=f$</span
+                                    >
+                                </li>
+                                <li>
+                                    <strong class="alert">放物型</strong>
+                                    <span class="small" style="color: gray"
+                                        >(cf. 放物線の式: $y=ax^2$)</span
+                                    ><br />
+                                    例) 拡散方程式
+                                    <span class="small"
+                                        >$\dfrac{\uppartial
+                                        \phi(x,t)}{\uppartial
+                                        t}=D\dfrac{\uppartial^2
+                                        \phi(x,t)}{\uppartial x^2}$</span
+                                    >
+                                </li>
+                                <li style="margin-right: -3%">
+                                    <strong class="alert">双曲型</strong>
+                                    <span class="small" style="color: gray"
+                                        >(cf. 双曲線の式:
+                                        $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$)</span
+                                    ><br />
+                                    例) 波動方程式
+                                    <span class="small"
+                                        >$\dfrac{\uppartial^2
+                                        \phi(x,t)}{\uppartial
+                                        t^2}=c^2\dfrac{\uppartial^2
+                                        \phi(x,t)}{\uppartial x^2}$</span
+                                    >, 移流方程式
+                                    <span class="small"
+                                        >$\dfrac{\uppartial
+                                        \phi(x,t)}{\uppartial
+                                        t}+u\dfrac{\uppartial
+                                        \phi(x,t)}{\uppartial x}=0$</span
+                                    >
+                                </li>
+                                <li class="small note">
+                                    詳細は偏微分方程式の教科書を参照
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            方程式の種類によって,
+                            <strong class="important"
+                                >シミュレーションの方法や注意点が異なる</strong
+                            >
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>とりあえず触ってみる</h2>
+                    <p style="margin-top: -1%">
+                        - (2次元非圧縮) キャビティ流れ -
+                    </p>
+                    <div class="flex-box">
+                        <div style="width: 42%">
+                            <figure>
+                                <img src="./fig/cavity.svg" alt="" />
+                            </figure>
+                        </div>
+                        <div style="width: 58%">
+                            <ul>
+                                <li>
+                                    水で満たされた空間の底に,
+                                    断面が正方形の無限に長い溝があるとする.
+                                    その上部を一様な<span style="color: blue"
+                                        >水の流れ</span
+                                    >が直角に横切る状況を考える
+                                </li>
+                                <li class="question fragment">
+                                    溝の中の流れの様子は？
+                                </li>
+                                <li class="question fragment">
+                                    上部の流れが速くなると,
+                                    溝の中の流れはどう変化するのか？
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <ul class="fragment">
+                        <li>
+                            これを記述する方程式: (非圧縮)
+                            ナビエ・ストークス方程式
+                            <div
+                                class="math-box"
+                                style="font-size: 90%; width: 70%"
+                            >
+                                \[ \frac{\uppartial\bm{v}}{\uppartial
+                                t}+(\bm{v}\ip\bm{\nabla})\bm{v}=-\frac{1}{\rho}\bm{\nabla}p+\nu\bm{\nabla}^2\bm{v}\,,\quad\div\bm{v}=0
+                                \tag{1} \]
+                            </div>
+                            $\bm{v}(\bm{x},t)$ は流速ベクトル場, $p(\bm{x},t)$
+                            は圧力場, $\rho$ は密度 (定数), $\nu$ は動粘性係数
+                            (定数), $\bm{\nabla}=(\frac{\uppartial}{\uppartial
+                            x},\frac{\uppartial}{\uppartial
+                            y},\frac{\uppartial}{\uppartial z})$ はナブラ演算子
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>マクロ系シミュレーションのポイント</h2>
+                    <ul>
+                        <li>
+                            まず, シミュレーションしたい対象の本質を見極め,
+                            何をどこまで計算する必要があるのかを考える
+                        </li>
+                    </ul>
+                    <div class="flex-box">
+                        <div style="width: 50%">
+                            <div class="r-stack">
+                                <figure>
+                                    <img
+                                        src="./fig/cavity.svg"
+                                        style="width: 100%"
+                                        alt=""
+                                    />
+                                </figure>
+                                <figure
+                                    class="fragment"
+                                    data-fragment-index="3"
+                                >
+                                    <img
+                                        src="./fig/cavity_2.svg"
+                                        style="width: 100%"
+                                        alt=""
+                                    />
+                                </figure>
+                            </div>
+                            <div
+                                class="math-box fragment"
+                                style="font-size: 55%; margin-left: -5%"
+                                data-fragment-index="2"
+                            >
+                                \[ \begin{align} \frac{\uppartial
+                                v_x}{\uppartial
+                                t}+\left(v_x\frac{\uppartial}{\uppartial
+                                x}+v_y\frac{\uppartial}{\uppartial
+                                y}\right)v_x&=-\frac{1}{\rho}\frac{\uppartial
+                                p}{\uppartial
+                                x}+\nu\left(\frac{\uppartial^2}{\uppartial
+                                x^2}+\frac{\uppartial^2}{\uppartial
+                                y^2}\right)v_x\tag{2a}\\ \frac{\uppartial
+                                v_y}{\uppartial
+                                t}+\left(v_x\frac{\uppartial}{\uppartial
+                                x}+v_y\frac{\uppartial}{\uppartial
+                                y}\right)v_y&=-\frac{1}{\rho}\frac{\uppartial
+                                p}{\uppartial
+                                y}+\nu\left(\frac{\uppartial^2}{\uppartial
+                                x^2}+\frac{\uppartial^2 }{\uppartial
+                                y^2}\right)v_y\tag{2b}\\ \frac{\uppartial
+                                v_x}{\uppartial x}+\frac{\uppartial
+                                v_y}{\uppartial y}&=0 \tag{2c} \end{align} \]
+                            </div>
+                        </div>
+                        <div style="width: 50%">
+                            <ul>
+                                <li class="fragment" data-fragment-index="2">
+                                    溝は無限に長く, 上部の流れは一様なので,
+                                    溝に平行な方向の変化は無視: $\bm{v}=(v_x,
+                                    v_y, 0)$
+                                    <ul>
+                                        <li>
+                                            3次元 &rarr;
+                                            2次元で計算コストを大幅に削減
+                                        </li>
+                                        <li>(1) 式は (2a)&ndash;(2c) 式に</li>
+                                    </ul>
+                                </li>
+                                <li class="fragment" data-fragment-index="3">
+                                    溝の中の様子にだけ興味あり
+                                    <ul>
+                                        <li>溝の中だけを計算領域とする</li>
+                                        <li>
+                                            溝の上部を横切る流れは上端の<strong
+                                                class="important"
+                                                >境界条件</strong
+                                            >として与える \[ v_x=U,\, v_y=0\quad
+                                            (y=\text{溝の上端}) \]
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section data-state="part1">
+                    <h2>プログラムコードの配布</h2>
+                    <ul>
+                        <li>
+                            GitHub (<a
+                                href="https://github.com/r-nakashima-geophysics/2026-sogoenshu2"
+                                target="_blank"
+                                >https://github.com/r-nakashima-geophysics/2026-sogoenshu2</a
+                            >) にアップロードしている macro_1st_cavity.ipynb
+                            をダウンロードしてください
+                        </li>
+
+                        <li>
+                            git pull でも可
+                            <pre><code class="language-sh">git remote -v # リモートリポジトリ (origin) の確認
+git pull origin main</code></pre>
+                            <ul>
+                                <li>
+                                    注意: マクロ系シミュレーションでは Numba
+                                    というライブラリを使用するので
+                                    pyproject.toml を追記しました.
+                                    <strong class="alert"
+                                        >社会系シミュレーションで自前の仮想環境を作った人は
+                                        git pull の後に,
+                                        仮想環境内で以下のコマンドを実行してください</strong
+                                    >
+                                    <pre><code class="language-sh">uv sync # uvを使っている人
+pip install numba # venv + pipを使っている人</code></pre>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            全4回の授業で,
+                            このプログラムコードの計算内容を理解できるようになることを目指します
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>実行に成功した場合</h2>
+                    <ul>
+                        <li>
+                            うまくいけばアニメーションが表示される
+                            <div class="r-stack">
+                                <figure>
+                                    <img
+                                        src="./fig/macro_1st_cavity.webp"
+                                        style="width: 90%"
+                                        alt=""
+                                    />
+                                </figure>
+                                <figure
+                                    class="fragment"
+                                    data-fragment-index="1"
+                                >
+                                    <img
+                                        src="./fig/cavity_3.webp"
+                                        style="width: 90%"
+                                        alt=""
+                                    />
+                                </figure>
+                            </div>
+                        </li>
+                        <li class="fragment" data-fragment-index="1">
+                            左の図は, 実線に沿って反時計回り,
+                            破線に沿って時計回りの流れがあることを表す
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>演習</h2>
+                    <ul>
+                        <li>
+                            <b>[演習1-1]</b>
+                            macro_1st_cavity.ipynb
+                            のパラメータをいろいろ変更して実行してみてください
+                            <pre><code class="language-python" data-line-numbers="1-2,4-6" data-ln-start-from="15"># ========== パラメータ ==========
+LX: Final[float] = 1                # 溝のx方向の長さ(m)
+LY: Final[float] = LX               # 溝のy方向の長さ(m)
+RHO: Final[float] = 10**3           # 密度(kg/m^3)
+NU: Final[float] = 0.01             # 動粘性係数(m^2/s)
+U_TOP: Final[float] = 1             # 溝の上端の流速(m/s)</code></pre>
+                            <ul>
+                                <li>
+                                    物理的イメージに基づいて,
+                                    どのように結果が変わるのか予想してみてください
+                                    (対照実験を意識すること)
+                                </li>
+                                <li>
+                                    シミュレーションは便利ですが,
+                                    万能ではありません. 後日勉強するように,
+                                    いくつかの制約があります
+                                    <span class="small note"
+                                        >(マクロ系シミュレーション
+                                        第3回で説明)</span
+                                    >. 以下のようなエラーが出た場合は,
+                                    パラメータの変更を控えめにしてみてください
+                                    <pre><code class="language-python">U_TOP: Final[float] = 10            # 溝の上端の流速(m/s)
+
+[ERROR] 数値的安定性の条件(DT &lt; 0.0016666666666666668)を満たしていません</code></pre>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>配布したプログラムコードの注意</h2>
+                    <ul>
+                        <li>
+                            (2a)&ndash;(2c) 式を変形すると, 以下のようになる
+                            <div
+                                class="math-box"
+                                style="font-size: 60%; width: 65%"
+                            >
+                                \[\begin{align}
+                                \frac{\uppartial\omega}{\uppartial
+                                t}+\left(v_x\frac{\uppartial}{\uppartial
+                                x}+v_y\frac{\uppartial}{\uppartial
+                                y}\right)\omega&=\nu\left(\frac{\uppartial^2}{\uppartial
+                                x^2}+\frac{\uppartial^2}{\uppartial
+                                y^2}\right)\omega\tag{3a}\\
+                                \left(\frac{\uppartial^2}{\uppartial
+                                x^2}+\frac{\uppartial^2}{\uppartial
+                                y^2}\right)\psi&=-\omega\tag{3b}\\
+                                \left(\frac{\uppartial^2}{\uppartial
+                                x^2}+\frac{\uppartial^2}{\uppartial
+                                y^2}\right)p&=2\rho\left[\frac{\uppartial^2\psi}{\uppartial
+                                x^2}\frac{\uppartial^2\psi}{\uppartial
+                                y^2}-\left(\frac{\uppartial^2\psi}{\uppartial
+                                x\uppartial y}\right)^2\right] \tag{3c}\\ \quad
+                                v_x=\frac{\uppartial\psi}{\uppartial y},&\quad
+                                v_y=-\frac{\uppartial\psi}{\uppartial x}\tag{3d}
+                                \end{align}\]
+                            </div>
+                            <ul>
+                                <li>
+                                    macro_1st_cavity.ipynb では, (2a)&ndash;(2c)
+                                    式のナビエ・ストークス方程式そのままではなく,
+                                    この方程式系を解いている
+                                </li>
+                                <li>
+                                    この場合, 圧力 $p$
+                                    は受け身的な物理量になるので,
+                                    macro_1st_cavity.ipynb では圧力の計算式 (3c)
+                                    を省略している
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            このようにして解く方法を渦度-流線関数法と呼ぶ
+                            <span class="small note"
+                                >(マクロ系シミュレーション 第4回で説明)</span
+                            >
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>今後の流れ</h2>
+                    <ul>
+                        <li>
+                            この方程式系は,
+                            <span style="color: magenta">楕円型</span>
+                            (第2回で説明)・<span style="color: blue"
+                                >放物型</span
+                            >
+                            (第3回で説明)・<span style="color: red"
+                                >双曲型</span
+                            >
+                            (第3回で説明) の偏微分方程式の組み合わせでできている
+                            <div
+                                class="math-box"
+                                style="font-size: 70%; width: 60%"
+                            >
+                                \[\begin{equation*} \begin{aligned}
+                                \frac{\uppartial\omega}{\uppartial
+                                t}+\textcolor{red}{\left(v_x\frac{\uppartial}{\uppartial
+                                x}+v_y\frac{\uppartial}{\uppartial
+                                y}\right)\omega}&=\textcolor{blue}{\nu\left(\frac{\uppartial^2}{\uppartial
+                                x^2}+\frac{\uppartial^2}{\uppartial
+                                y^2}\right)\omega}\,,\\
+                                \textcolor{magenta}{\left(\frac{\uppartial^2}{\uppartial
+                                x^2}+\frac{\uppartial^2}{\uppartial
+                                y^2}\right)\psi}\,\,&\textcolor{magenta}{=-\omega}\,,\\
+                                \quad v_x=\frac{\uppartial\psi}{\uppartial
+                                y},&\quad v_y=-\frac{\uppartial\psi}{\uppartial
+                                x}\end{aligned} \end{equation*}\]
+                            </div>
+                            <ul>
+                                <li>
+                                    来週以降の授業で個々の偏微分方程式のシミュレーションについて学び,
+                                    最終的に今回配布したプログラムコードの計算内容を理解できるようになることを目指します
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>マクロ系シミュレーションの予定</h2>
+                    <ul>
+                        <li>
+                            <strong class="alert">第1回 (2026/12/09)</strong>
+                            <ul>
+                                <li class="small" style="color: gray">概要</li>
+                                <li>
+                                    <strong class="alert"
+                                        >偏微分方程式の数値解法</strong
+                                    >
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            第2回 (2026/12/16)
+                            <ul>
+                                <li>
+                                    楕円型方程式 (定常拡散方程式)
+                                    のシミュレーション
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            第3回 (2026/12/23)
+                            <ul>
+                                <li>
+                                    放物型方程式 (非定常拡散方程式)
+                                    のシミュレーション
+                                </li>
+                                <li>
+                                    双曲型方程式 (移流方程式) のシミュレーション
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            第4回 (2027/01/06)
+                            <ul>
+                                <li>非圧縮流体のシミュレーション</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>偏微分方程式の数値解法</h2>
+                    <ul style="margin: auto -1%">
+                        <li>
+                            まず, 時間微分と空間微分で取り扱いが異なる
+                            <ul>
+                                <li>
+                                    時間方向:
+                                    <strong class="alert">初期条件</strong
+                                    >からある時刻まで時間発展させる
+                                </li>
+                                <li>
+                                    空間方向: 領域の端に課されている<strong
+                                        class="alert"
+                                        >境界条件</strong
+                                    >に合う解を探す
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            時間微分を含まない偏微分方程式の場合
+                            <span class="note small"
+                                >(マクロ系シミュレーション 第2回)</span
+                            >
+                            <ul>
+                                <li>
+                                    空間微分をなんらかの方法で近似し,
+                                    偏微分方程式を連立方程式
+                                    $\bm{f}(\bm{\mathrm{x}})=\bm{0}$ に変換する
+                                </li>
+                                <li>
+                                    特に, 線形の場合は<strong class="important"
+                                        >連立一次方程式
+                                        $\mathsf{A}\bm{\mathrm{x}}=\bm{b}$
+                                        に変換</strong
+                                    >できる
+                                </li>
+                                <li>
+                                    あとは Newton
+                                    法や線形代数の数値計算法を使うだけ
+                                </li>
+                                <li>
+                                    未知ベクトル $\bm{\mathrm{x}}$
+                                    から偏微分方程式の近似解を構成する
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            時間微分を含む偏微分方程式の場合
+                            <span class="note small"
+                                >(マクロ系シミュレーション 第3回)</span
+                            >
+                            <ul>
+                                <li>
+                                    空間微分をなんらかの方法で近似し,
+                                    偏微分方程式を<strong class="important"
+                                        >連立常微分方程式
+                                        $\frac{\upd\bm{\mathrm{x}}}{\upd
+                                        t}=\bm{f}(\bm{\mathrm{x}},t)$
+                                        に変換</strong
+                                    >する
+                                </li>
+                                <li>あとは常微分方程式の数値解法を使うだけ</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>空間微分の近似法</h2>
+                    <ul>
+                        <li>差分を用いる方法と積分を用いる方法に大別される</li>
+                        <li class="fragment">
+                            差分を用いる方法
+                            \[\left.\frac{\uppartial\phi(x,t)}{\uppartial
+                            x}\right|_{x=x_0,\,
+                            t=t_0}\approx\frac{\phi(x_0+\Updelta x,
+                            t_0)-\phi(x_0, t_0)}{\Updelta x}\]
+                            <ul>
+                                <li>
+                                    <strong class="alert">有限差分法</strong>
+                                    (Finite Difference Method; FDM)
+                                    <ul>
+                                        <li class="note small">
+                                            総合演習2では, この方法を扱います
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            積分を用いて, 未知関数の微分をなんとかする方法
+                            \[\frac{\uppartial\phi(x,t)}{\uppartial
+                            x}=0\quad\rightarrow\quad\int_{\mathcal{D}}\frac{\uppartial\phi(x,t)}{\uppartial
+                            x}w(x)\upd x=0\]
+                            <ul>
+                                <li>
+                                    <strong class="alert">有限体積法</strong>
+                                    (Finite Volume Method; FVM)
+                                </li>
+                                <li>
+                                    <strong class="alert">有限要素法</strong>
+                                    (Finite Element Method; FEM)
+                                </li>
+                                <li>
+                                    <strong class="alert">スペクトル法</strong>
+                                </li>
+                                <li>
+                                    <strong class="alert">境界要素法</strong>
+                                    (Boundary Element Method; BEM)
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>有限差分法 (FDM)</h2>
+                    <ul>
+                        <li>
+                            まず, 計算領域を<strong class="alert"
+                                >格子点</strong
+                            >
+                            ($x=x_0, x_1, \ldots, x_{N-1}$) で分割し,
+                            格子点上の物理量の値 ($\phi_0, \phi_1, \ldots,
+                            \phi_{N-1}$) だけに注目する
+                        </li>
+                    </ul>
+                    <div class="flex-box">
+                        <div style="width: 50%">
+                            <figure style="width: 120%; margin: auto -10%">
+                                <img src="./fig/grid.svg" alt="" />
+                            </figure>
+                        </div>
+                        <p>&rarr;</p>
+                        <div style="width: 50%">
+                            <figure style="width: 120%; margin: auto -10%">
+                                <img src="./fig/grid_2.svg" alt="" />
+                            </figure>
+                        </div>
+                    </div>
+                    <ul class="fragment">
+                        <li>
+                            すべての格子点上で,
+                            解きたい偏微分方程式の空間微分を差分に置き換えた式をつくる
+                            (式が$N$ 本できる)
+                            \[\left.\frac{\uppartial\phi(x,t)}{\uppartial
+                            x}\right|_{x=x_i}\approx\frac{\phi_{i+1}-\phi_i}{x_{i+1}-x_i}\qquad
+                            (i=0,1,2,\ldots,N-1)\]
+                            <ul>
+                                <li>
+                                    $N$ 次元の未知ベクトル:
+                                    $\bm{\mathrm{x}}={}^t(\phi_0,
+                                    \phi_1,\phi_2,\ldots,\phi_{N-1})$
+                                </li>
+                                <li>
+                                    計算領域をはみ出した点の値 ($\phi_{-1}$ や
+                                    $\phi_N$ など) が必要になったら,
+                                    境界条件を使って対処する
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>いろいろな差分のとり方が考えられる</h2>
+                    <ul>
+                        <li>
+                            今後は, 等間隔の格子のみを考える ($x_i = x_0 +
+                            i\Updelta x$)
+                            <figure>
+                                <img src="./fig/grid_3.svg" alt="" />
+                            </figure>
+                        </li>
+                        <li class="fragment" style="margin-top: -2%">
+                            1階微分の場合
+                            <ul>
+                                <li>
+                                    <strong class="alert">前進差分</strong>:
+                                    $\left.\dfrac{\uppartial \phi}{\uppartial
+                                    x}\right|_{x=x_i}\approx\dfrac{\phi(x_i+\Updelta
+                                    x)-\phi(x_i)}{\Updelta x}$
+                                </li>
+                                <li>
+                                    <strong class="alert">後退差分</strong>:
+                                    $\left.\dfrac{\uppartial \phi}{\uppartial
+                                    x}\right|_{x=x_i}\approx\dfrac{\phi(x_i)-\phi(x_i-\Updelta
+                                    x)}{\Updelta x}$
+                                </li>
+                                <li>
+                                    <strong class="alert">中心差分</strong>:
+                                    $\left.\dfrac{\uppartial \phi}{\uppartial
+                                    x}\right|_{x=x_i}\approx\dfrac{\phi(x_i+\Updelta
+                                    x)-\phi(x_i-\Updelta x)}{2\Updelta x}$
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">どれを使うのが良い？</li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>差分の精度</h2>
+                    <ul>
+                        <li>
+                            $x=x_i$ まわりの Taylor 展開を考えてみる
+                            <span style="font-size: 70%">
+                                \[\begin{align*} \phi(x_i+\Updelta
+                                x)&=\phi(x_i)+\Updelta
+                                x\left.\frac{\uppartial\phi}{\uppartial
+                                x}\right|_{x=x_i}+\frac{(\Updelta
+                                x)^2}{2}\left.\frac{\uppartial^2\phi}{\uppartial
+                                x^2}\right|_{x=x_i}+\frac{(\Updelta
+                                x)^3}{6}\left.\frac{\uppartial^3\phi}{\uppartial
+                                x^3}\right|_{x=x_i}+\mathrm{O}\left((\Updelta
+                                x)^4\right)\\ \phi(x_i-\Updelta
+                                x)&=\phi(x_i)-\Updelta
+                                x\left.\frac{\uppartial\phi}{\uppartial
+                                x}\right|_{x=x_i}+\frac{(\Updelta
+                                x)^2}{2}\left.\frac{\uppartial^2\phi}{\uppartial
+                                x^2}\right|_{x=x_i}-\frac{(\Updelta
+                                x)^3}{6}\left.\frac{\uppartial^3\phi}{\uppartial
+                                x^3}\right|_{x=x_i}+\mathrm{O}\left((\Updelta
+                                x)^4\right) \end{align*}\]
+                            </span>
+                        </li>
+                        <li class="fragment">
+                            これらをうまく使うと
+                            <ul style="font-size: 90%">
+                                <li>
+                                    $\left.\dfrac{\uppartial \phi}{\uppartial
+                                    x}\right|_{x=x_i}=\dfrac{\phi(x_i+\Updelta
+                                    x)-\phi(x_i)}{\Updelta
+                                    x}+\mathrm{O}\left(\Updelta
+                                    x\right)$&emsp;(前進差分)
+                                </li>
+                                <li>
+                                    $\left.\dfrac{\uppartial \phi}{\uppartial
+                                    x}\right|_{x=x_i}=\dfrac{\phi(x_i)-\phi(x_i-\Updelta
+                                    x)}{\Updelta x}+\mathrm{O}\left(\Updelta
+                                    x\right)$&emsp;(後退差分)
+                                </li>
+                                <li>
+                                    $\left.\dfrac{\uppartial \phi}{\uppartial
+                                    x}\right|_{x=x_i}=\dfrac{\phi(x_i+\Updelta
+                                    x)-\phi(x_i-\Updelta x)}{2\Updelta
+                                    x}+\mathrm{O}\left((\Updelta
+                                    x)^2\right)$&emsp;(中心差分)
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            つまり, 格子間隔 $\Updelta x$
+                            の大きさを半分にすると, 前進差分と後退差分では誤差が
+                            $1/2$ になり (<strong class="alert">1次精度</strong
+                            >という), 中心差分では誤差が $1/4$ になる (<strong
+                                class="alert"
+                                >2次精度</strong
+                            >という) &rarr;
+                            <strong class="important">中心差分が良さげ</strong>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>精度のよい2階微分の差分公式をつくる</h2>
+                    <ul>
+                        <li>
+                            もう一度 Taylor 展開
+                            <span style="font-size: 70%">
+                                \[\begin{align*} \phi(x_i+\Updelta
+                                x)&=\phi(x_i)+\Updelta
+                                x\left.\frac{\uppartial\phi}{\uppartial
+                                x}\right|_{x=x_i}+\frac{(\Updelta
+                                x)^2}{2}\left.\frac{\uppartial^2\phi}{\uppartial
+                                x^2}\right|_{x=x_i}+\frac{(\Updelta
+                                x)^3}{6}\left.\frac{\uppartial^3\phi}{\uppartial
+                                x^3}\right|_{x=x_i}+\mathrm{O}\left((\Updelta
+                                x)^4\right)\\ \phi(x_i-\Updelta
+                                x)&=\phi(x_i)-\Updelta
+                                x\left.\frac{\uppartial\phi}{\uppartial
+                                x}\right|_{x=x_i}+\frac{(\Updelta
+                                x)^2}{2}\left.\frac{\uppartial^2\phi}{\uppartial
+                                x^2}\right|_{x=x_i}-\frac{(\Updelta
+                                x)^3}{6}\left.\frac{\uppartial^3\phi}{\uppartial
+                                x^3}\right|_{x=x_i}+\mathrm{O}\left((\Updelta
+                                x)^4\right) \end{align*}\]
+                            </span>
+                        </li>
+                        <li
+                            class="fragment"
+                            style="margin-right: -1%"
+                            data-fragment-index="1"
+                        >
+                            $\phi$ の3階微分を含む項がうまく消えるように,
+                            2つの式を足すと
+                            \[\left.\frac{\uppartial^2\phi}{\uppartial
+                            x^2}\right|_{x=x_i}=\frac{\phi(x_i+\Updelta
+                            x)-2\phi(x_i)+\phi(x_i-\Updelta x)}{(\Updelta
+                            x)^2}+\mathrm{O}\left((\Updelta x)^2\right)\]
+                            <ul>
+                                <li>
+                                    2次精度の2階微分の差分公式 (<strong
+                                        class="alert"
+                                        >2階中心差分</strong
+                                    >)
+                                </li>
+                                <li>
+                                    この考え方を応用すると,
+                                    もっと精度の良い差分公式をつくることも可能
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment small note" data-fragment-index="1">
+                            [別解]
+                            <div style="margin-top: -2%">
+                                \[\left.\frac{\uppartial^2\phi}{\uppartial
+                                x^2}\right|_{x=x_i}\approx\frac{\left.\frac{\uppartial\phi}{\uppartial
+                                x}\right|_{x=x_i+\frac{1}{2}\Updelta
+                                x}-\left.\frac{\uppartial\phi}{\uppartial
+                                x}\right|_{x=x_i-\frac{1}{2}\Updelta
+                                x}}{\Updelta
+                                x}\approx\frac{\frac{\phi(x_i+\Updelta
+                                x)-\phi(x_i)}{\Updelta x}-\frac{\phi(x_i
+                                )-\phi(x_i-\Updelta x)}{\Updelta x}}{\Updelta
+                                x}\]
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part3">
+                    <h2>[再掲] 課題について</h2>
+                    <ul>
+                        <li>
+                            中島担当分 (社会系シミュレーション後半(第3・4回) +
+                            マクロ系シミュレーション; 総合演習2の50/100点)
+                            の課題は<strong class="important">加点方式</strong
+                            >で採点します
+                            <ul>
+                                <li>
+                                    各回ごとに<strong class="alert"
+                                        >小課題</strong
+                                    >を, 社会系とマクロ系の第4回に<strong
+                                        class="alert"
+                                        >最終課題</strong
+                                    >を設定しますが,
+                                    全ての課題を提出する必要はありません
+                                </li>
+                                <li>
+                                    自分ができそうな課題を選択し,
+                                    他の授業の忙しさを加味して戦略的に提出して構いません
+                                </li>
+                                <li>
+                                    小課題を提出せずに最終課題のみ提出する,
+                                    またはその逆もアリです
+                                </li>
+                                <li>
+                                    課題を過剰に提出してもらっても構いませんが,
+                                    点数に上限があります (社会系後半: 17点,
+                                    マクロ系: 33点)
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            レポートは $\LaTeX$ や Microsoft Word などで作成し,
+                            <strong class="important">PDF 形式</strong
+                            >に変換してから BEEF+ に提出してください
+                            <ul>
+                                <li>
+                                    どの課題かわかるように課題番号を明記してください
+                                </li>
+                                <li>
+                                    「短めのレポート」とは,
+                                    文章や数式・図表を合わせて 0.5〜3
+                                    ページくらいをイメージしています
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part3">
+                    <h2>[再掲] 生成AI使用ポリシー</h2>
+                    <ul>
+                        <li>
+                            学部低学年の授業では, (生成AIの力を借りずとも)
+                            理工系・情報系人材が身につけておくべき最低限の知識や能力を修得しました
+                        </li>
+                        <li>
+                            今後は, 生成AIを<strong class="alert"
+                                ><u>適切に</u>使いこなす</strong
+                            >能力も重要になります
+                        </li>
+                        <li>
+                            中島担当分の課題でも生成AIを活用することを<strong
+                                class="important"
+                                >強く推奨します</strong
+                            >
+                            <ul class="small">
+                                <li>
+                                    作成した文章の校正 /
+                                    箇条書きにしたものを文章にしてもらう
+                                </li>
+                                <li>
+                                    手書きの数式をスキャンして $\LaTeX$
+                                    形式に変換 / 式変形の検算
+                                </li>
+                                <li>
+                                    知らなかった・忘れてしまった知識を教えてもらう
+                                    / アイデア出し / 壁打ち
+                                </li>
+                                <li>
+                                    プログラムコードのデバッグやレビュー&emsp;&emsp;など
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            レポートには必ず, 使用した<strong class="alert"
+                                >生成AIモデル</strong
+                            >とその<strong class="alert">用途</strong
+                            >を明記してください (例: 文章校正のため Claude Haiku
+                            5.5 を使用)
+                            <ul>
+                                <li>
+                                    記載がなければ減点します.
+                                    生成AIを使う必要がなかった場合はそのことを明記してください
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            生成AIの出力内容は, 必ず<strong class="important"
+                                >確認・吟味</strong
+                            >してください
+                            <ul>
+                                <li>
+                                    ハルシネーションが含まれている /
+                                    抽象的で内容が薄い文章が続く /
+                                    数式や文が不自然に崩れている等の場合は減点の可能性あり
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part3">
+                    <h2>マクロ系シミュレーション第1回小課題</h2>
+                    <ul>
+                        <li>
+                            <b>[課題1-1]</b>
+                            macro_1st_cavity.ipynb を使用して,
+                            3パターン以上のパラメータ (LX, RHO, NU, U_TOPなど)
+                            の組み合わせで計算を行った結果を整理し,
+                            その結果<strong class="alert">だけ</strong
+                            >から分かることを論じた短めのレポートを作成してください.
+                            複数の観点から考察を行なっている場合は高得点になります
+                            [7点]
+                        </li>
+                        <li>
+                            <b>[課題1-2]</b>
+                            (2a)&ndash;(2c)式に対し(3d)式を用いると, (3a),
+                            (3b)式になることを示してください
+                            (まあまあめんどいです). 積の微分 $(fg)' = f'g + fg'$
+                            に気をつけてください [5点]
+                        </li>
+                        <li>
+                            <b>[課題1-3]</b>
+                            1階微分の前進差分が1次精度,
+                            1階微分の中心差分が2次精度,
+                            2階微分の中心差分が2次精度であることを Taylor
+                            展開を用いて確認してください [3点]
+                        </li>
+                        <li>
+                            マクロ系シミュレーション第1回小課題の<strong
+                                class="important"
+                                >提出締切: 2026/12/23 10:30</strong
+                            >
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part4">
+                    <h2 class="r-fit-text">補足資料</h2>
+                </section>
+
+                <section data-state="part4" style="font-size: 90%">
+                    <h2>有限体積法 (FVM)</h2>
+                    <ul>
+                        <li>
+                            計算領域 $\mathcal{D}$ を小さな検査体積
+                            (コントロールボリューム) $\mathcal{D}_1,
+                            \mathcal{D}_2,\ldots$ に分割し, その中での物理量の値
+                            ($\phi_1, \phi_2, \ldots$) を一定とみなす
+                        </li>
+                    </ul>
+                    <div class="flex-box" style="margin: 1% auto -2% auto">
+                        <div style="width: 45%">
+                            <figure>
+                                <img src="./fig/fvm.svg" alt="" />
+                            </figure>
+                        </div>
+                        <div style="width: 55%">
+                            <div
+                                class="memo"
+                                style="
+                                    width: 105%;
+                                    padding: 1px;
+                                    border: solid black 1px;
+                                "
+                            >
+                                <p style="margin: 0">
+                                    例として考える偏微分方程式
+                                </p>
+                                \[ \frac{\uppartial\phi(x,y,t)}{\uppartial
+                                t}=-\div\bm{F}(\phi(x,y,t),x,y,t)\]
+                            </div>
+
+                            <p style="margin-top: 3%">
+                                $w_i(x,y)=\begin{cases}1 &
+                                ((x,y)\in\mathcal{D}_i) \\ 0 &
+                                ((x,y)\notin\mathcal{D}_i) \end{cases}\quad
+                                (i=1,2,\ldots)$ をかけて $\mathcal{D}$ で積分し,
+                                Gauss の発散定理を用いると
+                                $\dfrac{\upd\phi_1}{\upd
+                                t}V_{1}=-F_{1,2}S_{1,2}-F_{1,3}S_{1,3}-F_{1,4}S_{1,4}$
+                                などを得る ($V_1$ は $\mathcal{D}_1$ の体積,
+                                $S_{1,2}$ は $\mathcal{D}_1$ と $\mathcal{D}_2$
+                                の間の面の面積. $S_{1,3}$, $S_{1,4}$ も同様)
+                            </p>
+                        </div>
+                    </div>
+                    <ul style="margin-right: -5%">
+                        <li>
+                            $\mathcal{D}_1$ 表面における $\bm{F}$
+                            の外向き法線成分 ($F_{1,2}, F_{1,3}, F_{1,4}$)
+                            は線形補間や差分法で $\phi_1, \phi_2,\ldots$
+                            から計算する
+                        </li>
+                        <li>計算領域が複雑な形状の場合でも扱いやすい</li>
+                        <li>
+                            検査体積間の $\bm{F}$ の出入りを考えるので, 物理量
+                            ($\phi$) の保存性が保たれる
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part4" style="font-size: 90%">
+                    <h2>有限要素法 (FEM)</h2>
+                    <ul>
+                        <li>
+                            計算領域 $a\leq x\leq b$ に節点 ($x=x_1, x_2,
+                            \ldots$) を配置し,
+                            節点に挟まれた小さな要素に分割する
+                            (計算領域が2次元以上の場合は,
+                            近くの節点を結んで三角形や四面体などの要素に分割)
+                        </li>
+                        <li>
+                            節点 $x=x_i$ で値が $1$ になり,
+                            その節点に隣接する要素内で $x$ の 1 次式,
+                            それ以外では $0$ となる形状関数 $w_i(x)$
+                            ($i=1,2,\ldots$) を考える
+                        </li>
+                    </ul>
+                    <div class="flex-box" style="margin: -3% auto -1% auto">
+                        <div style="width: 40%">
+                            <figure>
+                                <img src="./fig/fem.svg" alt="" />
+                            </figure>
+                        </div>
+                        <div style="width: 60%">
+                            <ul></ul>
+                            <div
+                                class="memo"
+                                style="
+                                    width: 80%;
+                                    padding: 1px;
+                                    border: solid black 1px;
+                                "
+                            >
+                                <p style="margin: 0">
+                                    例として考える偏微分方程式
+                                </p>
+                                \[ \frac{\uppartial\phi(x,t)}{\uppartial
+                                t}=\frac{\uppartial^2\phi(x,t)}{\uppartial
+                                x^2}\]
+                            </div>
+                            <p style="margin-right: -2%">
+                                節点 $x=x_i$ 上の物理量の値を $\phi_i(t)$
+                                ($i=1,2,\ldots$) とすると
+                                $\phi(x,t)=\sum_{i}\phi_i(t)w_i(x)$
+                                と近似できる. 偏微分方程式に $w_j(x)$ をかけて
+                                $a\leq x\leq b$ で積分すると
+                                <span style="font-size: 90%"
+                                    >$\sum_i\dfrac{\upd\phi_i}{\upd
+                                    t}{\displaystyle\int_a^b}w_iw_j\upd
+                                    x=\left[\dfrac{\uppartial \phi}{\uppartial
+                                    x}w_j\right]_a^b-\sum_i\phi_i{\displaystyle\int_a^b}\dfrac{\upd
+                                    w_i}{\upd x}\dfrac{\upd w_j}{\upd x}\upd
+                                    x$</span
+                                >
+                                となる. $\int_a^bw_iw_j\upd x$ などは,
+                                あらかじめ計算可
+                            </p>
+                        </div>
+                    </div>
+                    <ul>
+                        <li>計算領域が複雑な形状の場合でも扱いやすい</li>
+                    </ul>
+                </section>
+
+                <section data-state="part4" style="font-size: 90%">
+                    <h2>スペクトル法</h2>
+                    <div
+                        class="memo"
+                        style="
+                            width: 90%;
+                            padding: 1px;
+                            border: solid black 1px;
+                        "
+                    >
+                        <p style="margin: 0">例として考える偏微分方程式</p>
+                        \[ \frac{\uppartial\phi(x,t)}{\uppartial
+                        t}=\mathcal{L}[\phi(x,t)]\,,\quad
+                        \mathcal{L}=a_0(x)+a_1(x)\frac{\uppartial}{\uppartial
+                        x}+a_2(x)\frac{\uppartial^2}{\uppartial x^2}+\cdots\]
+                    </div>
+                    <ul style="margin-top: 2%">
+                        <li>
+                            (境界条件を満たすなど) 便利な性質をもった関数
+                            $T_k(x)$ ($k=1,2,\ldots$) を $k=N$ まで用いて,
+                            $\phi(x,t)=\sum_{k=1}^{N}c_k(t)T_k(x)$ と近似
+                        </li>
+                        <li>
+                            偏微分方程式に $w_l(x)$ をかけて, 計算領域 $a\leq
+                            x\leq b$ で積分すると
+                            $\displaystyle\sum_{k=1}^N\dfrac{\upd c_k}{\upd
+                            t}{\displaystyle\int_a^b}T_kw_l\upd
+                            x=\sum_{k=1}^Nc_k{\displaystyle\int_a^b}\mathcal{L}[T_k]w_l\upd
+                            x$ となる
+                            <ul>
+                                <li>
+                                    $w_l$ には
+                                    $T_l(x)\times(\text{適切な重み関数})$ や
+                                    $\delta(x-x_l)$ を用いる ($T_k$
+                                    が直交多項式の場合は,
+                                    $w_l=T_l\times(\text{適切な重み関数})$
+                                    とすると式が簡単になる)
+                                </li>
+                                <li>
+                                    $\mathcal{L}[T_k]$ は $T_k(x)$
+                                    の性質を使って計算
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            この場合, 未知ベクトルは $\bm{\mathrm{x}}={}^t(c_1,
+                            c_2, \ldots, c_N)$ となるので,
+                            解の空間分布を得るために総和 $\sum_{k=1}^Nc_kT_k$
+                            を計算するコストがかかる
+                        </li>
+                        <li>
+                            計算領域が単純な形状の場合にしか使えないが,
+                            他手法に比べ高精度
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part4" style="font-size: 90%">
+                    <h2>境界要素法 (BEM)</h2>
+                    <div
+                        class="memo"
+                        style="
+                            width: 40%;
+                            padding: 1px;
+                            border: solid black 1px;
+                        "
+                    >
+                        <p style="margin: 0">例として考える微分方程式</p>
+                        \[\left(\frac{\upd^2}{\upd x^2}+k^2\right)\phi(x)=0\]
+                    </div>
+                    <ul style="margin-top: 2%">
+                        <li>
+                            まず, $\left(\dfrac{\upd^2}{\upd
+                            x^2}+k^2\right)g=-\delta(x-\xi)$ を満たす Green 関数
+                            $g(x; \xi)$ を求めておく
+                        </li>
+                        <li>
+                            解きたい微分方程式に $g(x; \xi)$ をかけて, 計算領域
+                            $a\leq x\leq b$ で積分すると
+                            $\phi(\xi)=\left[g\dfrac{\upd\phi}{\upd
+                            x}-\dfrac{\upd g}{\upd x}\phi\right]_{x=a}^b$
+                            ($a&lt; \xi &lt; b$) となる
+                            <ul>
+                                <li>
+                                    境界 ($x=a,b$) での値を計算すれば,
+                                    計算領域すべての点での未知関数 $\phi(x)$
+                                    の値が得られる (問題の次元が1つ下がる)
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            Green 関数 $g$ を求める必要があるので,
+                            適用できる問題は限られる
+                        </li>
+                        <li>
+                            波の散乱問題など, 無限遠を扱う必要がある場合に有効
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <script src="../../reveal.js-master/dist/reveal.js"></script>
+        <!-- <script src="../../reveal.js-master/dist/plugin/zoom.js"></script> -->
+        <script src="./main.js"></script>
+        <script src="./sub.js"></script>
+    </body>
+</html>
