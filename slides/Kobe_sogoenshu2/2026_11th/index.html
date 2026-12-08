@@ -396,7 +396,7 @@
                             T\qquad\mathrm{(フーリエの法則\,(等方的))}\\
                             C\frac{\uppartial T}{\uppartial
                             t}&=-\div\bm{q}_T+S_T=\div(k\grad T)+S_T
-                            \end{align*} \] $\bm{q}_T$ :熱の流れ, $C$:
+                            \end{align*} \] $\bm{q}_T$: 熱の流れ, $C$:
                             単位体積あたりの熱容量, $S_T$: 内部発熱
                         </li>
                     </ul>
@@ -856,7 +856,7 @@ git pull origin main</code></pre>
                         <li class="fragment">
                             このプログラムコードでは, 連立一次方程式
                             $\mathsf{A}\bm{\mathrm{x}}=\bm{b}$ を解くために
-                            Numpy ライブラリの numpy.linalg.solve
+                            NumPy ライブラリの numpy.linalg.solve
                             関数を使用しています
                             <ul>
                                 <li>
@@ -995,9 +995,9 @@ git pull origin main</code></pre>
                             \[\begin{align*} &\dfrac{\uppartial^2
                             c(x,y)}{\uppartial x^2}+\dfrac{\uppartial^2
                             c(x,y)}{\uppartial y^2}=-\dfrac{S_0}{D}\\
-                            &\quad\rightarrow\quad\frac{c_{i+1,j}-2c_{i,j}+c_{i-1,j}}{\Updelta
-                            x^2}+\frac{c_{i,j+1}-2c_{i,j}+c_{i,j-1}}{\Updelta
-                            y^2}=-\frac{S_0}{D}\end{align*}\]
+                            &\quad\rightarrow\quad\frac{c_{i+1,j}-2c_{i,j}+c_{i-1,j}}{(\Updelta
+                            x)^2}+\frac{c_{i,j+1}-2c_{i,j}+c_{i,j-1}}{(\Updelta
+                            y)^2}=-\frac{S_0}{D}\end{align*}\]
                         </li>
                         <li class="fragment">
                             1次元の場合と同様に,
@@ -1192,17 +1192,17 @@ git pull origin main</code></pre>
                     <ul>
                         <li>
                             格子点 $(x_i, y_j)$ での差分式
-                            \[\frac{c_{i+1,j}-2c_{i,j}+c_{i-1,j}}{\Updelta
-                            x^2}+\frac{c_{i,j+1}-2c_{i,j}+c_{i,j-1}}{\Updelta
-                            y^2}=-\frac{S_0}{D}\]
+                            \[\frac{c_{i+1,j}-2c_{i,j}+c_{i-1,j}}{(\Updelta
+                            x)^2}+\frac{c_{i,j+1}-2c_{i,j}+c_{i,j-1}}{(\Updelta
+                            y)^2}=-\frac{S_0}{D}\]
                             <ul>
                                 <li>
                                     この式を $c_{i,j}$ を求める形の式へと変形し,
                                     反復計算に利用する
-                                    \[c_{i,j}=\frac{\dfrac{c_{i+1,j}+c_{i-1,j}}{\Updelta
-                                    x^2}+\dfrac{c_{i,j+1}+c_{i,j-1}}{\Updelta
-                                    y^2}+\dfrac{S_0}{D}}{\dfrac{2}{\Updelta
-                                    x^2}+\dfrac{2}{\Updelta y^2}}\]
+                                    \[c_{i,j}=\frac{\dfrac{c_{i+1,j}+c_{i-1,j}}{(\Updelta
+                                    x)^2}+\dfrac{c_{i,j+1}+c_{i,j-1}}{(\Updelta
+                                    y)^2}+\dfrac{S_0}{D}}{\dfrac{2}{(\Updelta
+                                    x)^2}+\dfrac{2}{(\Updelta y)^2}}\]
                                 </li>
                                 <li class="fragment">
                                     $\bm{\mathrm{x}}={}^t(c_{0,0},c_{1,0},\ldots,
@@ -1419,7 +1419,7 @@ MAX_ITER: Final[int] = 1000     # SOR法の最大反復回数</code></pre>
                         <li>
                             <b>[課題2-2]</b>
                             この講義資料内の演習2-2における係数行列 $\mathsf{A}$
-                            と定数ベクトル $\bm{b}$ を求めてください.
+                            と定ベクトル $\bm{b}$ を求めてください.
                             それらを実装し,
                             シミュレーション結果を示した短めのレポートを作成してください.
                             また,
