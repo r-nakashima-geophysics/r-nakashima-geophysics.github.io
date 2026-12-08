@@ -358,7 +358,10 @@
                     <div class="flex-box">
                         <div style="width: 42%">
                             <figure>
-                                <img src="./fig/cavity.svg" alt="" />
+                                <img
+                                    src="./fig/cavity.svg"
+                                    alt="キャビティ流れ"
+                                />
                             </figure>
                         </div>
                         <div style="width: 58%">
@@ -416,7 +419,7 @@
                                     <img
                                         src="./fig/cavity.svg"
                                         style="width: 100%"
-                                        alt=""
+                                        alt="キャビティ流れ"
                                     />
                                 </figure>
                                 <figure
@@ -426,7 +429,7 @@
                                     <img
                                         src="./fig/cavity_2.svg"
                                         style="width: 100%"
-                                        alt=""
+                                        alt="キャビティ流れ"
                                     />
                                 </figure>
                             </div>
@@ -536,7 +539,7 @@ pip install numba # venv + pipを使っている人</code></pre>
                                     <img
                                         src="./fig/macro_1st_cavity.webp"
                                         style="width: 90%"
-                                        alt=""
+                                        alt="キャビティ流れのシミュレーション"
                                     />
                                 </figure>
                                 <figure
@@ -546,7 +549,7 @@ pip install numba # venv + pipを使っている人</code></pre>
                                     <img
                                         src="./fig/cavity_3.webp"
                                         style="width: 90%"
-                                        alt=""
+                                        alt="キャビティ流れのシミュレーション"
                                     />
                                 </figure>
                             </div>
@@ -579,7 +582,7 @@ U_TOP: Final[float] = 1             # 溝の上端の流速(m/s)</code></pre>
                                 </li>
                                 <li>
                                     シミュレーションは便利ですが,
-                                    万能ではありません. 後日勉強するように,
+                                    万能ではありません. 後日学習するように,
                                     いくつかの制約があります
                                     <span class="small note"
                                         >(マクロ系シミュレーション
@@ -863,13 +866,13 @@ U_TOP: Final[float] = 1             # 溝の上端の流速(m/s)</code></pre>
                     <div class="flex-box">
                         <div style="width: 50%">
                             <figure style="width: 120%; margin: auto -10%">
-                                <img src="./fig/grid.svg" alt="" />
+                                <img src="./fig/grid.svg" alt="有限差分法" />
                             </figure>
                         </div>
                         <p>&rarr;</p>
                         <div style="width: 50%">
                             <figure style="width: 120%; margin: auto -10%">
-                                <img src="./fig/grid_2.svg" alt="" />
+                                <img src="./fig/grid_2.svg" alt="有限差分法" />
                             </figure>
                         </div>
                     </div>
@@ -877,7 +880,7 @@ U_TOP: Final[float] = 1             # 溝の上端の流速(m/s)</code></pre>
                         <li>
                             すべての格子点上で,
                             解きたい偏微分方程式の空間微分を差分に置き換えた式をつくる
-                            (式が$N$ 本できる)
+                            (式が $N$ 本できる)
                             \[\left.\frac{\uppartial\phi(x,t)}{\uppartial
                             x}\right|_{x=x_i}\approx\frac{\phi_{i+1}-\phi_i}{x_{i+1}-x_i}\qquad
                             (i=0,1,2,\ldots,N-1)\]
@@ -904,7 +907,7 @@ U_TOP: Final[float] = 1             # 溝の上端の流速(m/s)</code></pre>
                             今後は, 等間隔の格子のみを考える ($x_i = x_0 +
                             i\Updelta x$)
                             <figure>
-                                <img src="./fig/grid_3.svg" alt="" />
+                                <img src="./fig/grid_3.svg" alt="有限差分法" />
                             </figure>
                         </li>
                         <li class="fragment" style="margin-top: -2%">
@@ -1231,7 +1234,7 @@ U_TOP: Final[float] = 1             # 溝の上端の流速(m/s)</code></pre>
                     <div class="flex-box" style="margin: 1% auto -2% auto">
                         <div style="width: 45%">
                             <figure>
-                                <img src="./fig/fvm.svg" alt="" />
+                                <img src="./fig/fvm.svg" alt="有限体積法" />
                             </figure>
                         </div>
                         <div style="width: 55%">
@@ -1299,7 +1302,7 @@ U_TOP: Final[float] = 1             # 溝の上端の流速(m/s)</code></pre>
                     <div class="flex-box" style="margin: -3% auto -1% auto">
                         <div style="width: 40%">
                             <figure>
-                                <img src="./fig/fem.svg" alt="" />
+                                <img src="./fig/fem.svg" alt="有限要素法" />
                             </figure>
                         </div>
                         <div style="width: 60%">

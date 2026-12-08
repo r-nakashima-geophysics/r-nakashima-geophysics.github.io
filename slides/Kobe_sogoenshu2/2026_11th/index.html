@@ -1,0 +1,1453 @@
+<!doctype html>
+
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+        />
+
+        <!-- CSS -->
+        <link rel="stylesheet" href="../../reveal.js-master/dist/reset.css" />
+        <link rel="stylesheet" href="../../reveal.js-master/dist/reveal.css" />
+        <link
+            rel="stylesheet"
+            href="../../reveal.js-master/dist/theme/simple.css"
+        />
+        <link rel="stylesheet" href="./main.css" />
+
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="../fontawesome-free-web/css/all.min.css" />
+        <script
+            src="https://kit.fontawesome.com/29824876ec.js"
+            crossorigin="anonymous"
+        ></script>
+
+        <!-- MathJax version 3 -->
+        <script src="./mathjax_config.js" defer></script>
+        <script
+            id="MathJax-script"
+            defer
+            src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+        ></script>
+
+        <!-- Chart.js -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <!-- TikZJax -->
+        <link
+            rel="stylesheet"
+            type="text/css"
+            href="https://tikzjax.com/v1/fonts.css"
+        />
+        <script src="https://tikzjax.com/v1/tikzjax.js"></script>
+
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script
+            async
+            src="https://www.googletagmanager.com/gtag/js?id=G-E28G7ESK53"
+        ></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag("js", new Date());
+
+            gtag("config", "G-E28G7ESK53");
+        </script>
+
+        <!-- Theme used for syntax highlighted code -->
+        <link
+            rel="stylesheet"
+            href="../../reveal.js-master/dist/plugin/highlight/monokai.css"
+        />
+        <script src="../../reveal.js-master/dist/plugin/highlight.js"></script>
+    </head>
+
+    <body>
+        <div class="reveal">
+            <header id="info_header">
+                <div id="presentation_title">
+                    <h1>3T338 総合演習2 (2026年度)</h1>
+                </div>
+                <div id="presentation_date">
+                    <p>
+                        マクロ系シミュレーション (第2回) [<time
+                            datetime="2026-12-16"
+                            >2026-12-16</time
+                        >]
+                    </p>
+                </div>
+                <nav id="nav_slide">
+                    <p>
+                        <span id="nav_part1" class="nav_part">
+                            1. 楕円型のシミュレーション</span
+                        ><span id="nav_part1-sub" class="sub-slide">
+                            (補足)</span
+                        >
+                        <span id="nav_part2" class="nav_part"
+                            ><i class="fas fa-chevron-right"></i> 2.
+                            反復法の利用</span
+                        ><span id="nav_part2-sub" class="sub-slide">
+                            (補足)</span
+                        >
+                        <span id="nav_part3" class="nav_part"
+                            ><i class="fas fa-chevron-right"></i> 3.
+                            課題について</span
+                        ><span id="nav_part3-sub" class="sub-slide">
+                            (補足)</span
+                        >
+                    </p>
+                </nav>
+
+                <div
+                    style="
+                        background-color: black;
+                        color: yellow;
+                        border: 1px solid yellow;
+                        position: absolute;
+                        top: 0;
+                        right: 0;
+                        width: 10%;
+                        padding: 0.5%;
+                        box-shadow: 0 0 10px yellow;
+                    "
+                    class="small"
+                >
+                    出席: ****
+                </div>
+            </header>
+
+            <footer id="info_footer">
+                <div id="presentation_speaker">
+                    <address>
+                        <i class="fas fa-microphone"></i>
+                        <a
+                            href="https://r-nakashima-geophysics.github.io"
+                            target="_blank"
+                            >中島 涼輔</a
+                        >
+                        (神戸大・シス情) [
+                        <i class="far fa-envelope"></i>
+                        <span id="mail_address"
+                            >r.nakashima.a10&nbsp;<i class="fas fa-at"></i
+                            >&nbsp;panda.kobe-u.ac.jp</span
+                        >
+                        ]
+                    </address>
+                </div>
+                <div id="poweredby">
+                    <p>
+                        Powered by&nbsp;
+                        <a href="https://revealjs.com" target="_blank"
+                            ><img
+                                src="https://static.slid.es/reveal/logo-v1/reveal-white-text.svg"
+                                alt="Powered by reveal.js"
+                                style="
+                                    height: 20px;
+                                    margin: 0 auto -7px 0;
+                                    padding: 0;
+                                "
+                                class="demo-logo"
+                        /></a>
+                        /
+                        <a href="https://www.mathjax.org" target="_blank"
+                            ><img
+                                title="Powered by MathJax"
+                                src="https://www.mathjax.org/badge/mj_logo.png"
+                                alt="Powered by MathJax"
+                                style="
+                                    height: 20px;
+                                    margin: 0 auto -10px 0;
+                                    padding: 0;
+                                "
+                        /></a>
+                        /
+                        <!-- <a href="https://tikzjax.com" target="_blank"
+                            >TikZJax</a
+                        >
+                        / -->
+                        <a href="https://fontawesome.com" target="_blank">
+                            Font Awesome
+                            <i class="fa-solid fa-font-awesome"></i>
+                        </a>
+                        <!-- /
+                        <a href="https://www.chartjs.org"
+                            >Chart.js
+                            <img
+                                src="https://www.chartjs.org/img/chartjs-logo.svg"
+                                style="
+                                    height: 25px;
+                                    margin: 0 auto -5px 0;
+                                    padding: 0;
+                                "
+                        /></a> -->
+                    </p>
+                </div>
+            </footer>
+
+            <div class="slides">
+                <section data-state="top-slide">
+                    <p>2026年度</p>
+                    <h2 class="r-fit-text">
+                        総合演習2<br />
+                        マクロ系シミュレーション<br />
+                        (第2回)
+                    </h2>
+                    <p>
+                        <i class="fas fa-microphone"></i> 中島 涼輔
+                        (システム情報)<br />
+                        <i class="fas fa-at"></i> NSSOL Lab.<br />
+                        2026/12/16
+                    </p>
+                </section>
+
+                <section data-state="part1">
+                    <h2>マクロ系シミュレーションの予定</h2>
+                    <ul>
+                        <li class="small">
+                            <strong style="color: gray"
+                                >第1回 (2026/12/09)</strong
+                            >
+                            <ul class="small" style="color: gray">
+                                <li>概要</li>
+                                <li>偏微分方程式の数値解法</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong class="alert">第2回 (2026/12/16)</strong>
+                            <ul>
+                                <li>
+                                    <strong class="alert"
+                                        >楕円型方程式 (定常拡散方程式)
+                                        のシミュレーション</strong
+                                    >
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            第3回 (2026/12/23)
+                            <ul>
+                                <li>
+                                    放物型方程式 (非定常拡散方程式)
+                                    のシミュレーション
+                                </li>
+                                <li>
+                                    双曲型方程式 (移流方程式) のシミュレーション
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            第4回 (2027/01/06)
+                            <ul>
+                                <li>非圧縮流体のシミュレーション</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>偏微分方程式の数値解法</h2>
+                    <ul style="margin: auto -1%">
+                        <li>
+                            まず, 時間微分と空間微分で取り扱いが異なる
+                            <ul>
+                                <li>
+                                    時間方向:
+                                    <strong class="alert">初期条件</strong
+                                    >からある時刻まで時間発展させる
+                                </li>
+                                <li>
+                                    空間方向: 領域の端に課されている<strong
+                                        class="alert"
+                                        >境界条件</strong
+                                    >に合う解を探す
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            時間微分を含まない偏微分方程式の場合
+                            <span class="note small">(今回学習します)</span>
+                            <ul>
+                                <li>
+                                    空間微分をなんらかの方法で近似し,
+                                    偏微分方程式を連立方程式
+                                    $\bm{f}(\bm{\mathrm{x}})=\bm{0}$ に変換する
+                                </li>
+                                <li>
+                                    特に, 線形の場合は<strong class="important"
+                                        >連立一次方程式
+                                        $\mathsf{A}\bm{\mathrm{x}}=\bm{b}$
+                                        に変換</strong
+                                    >できる
+                                </li>
+                                <li>
+                                    あとは Newton
+                                    法や線形代数の数値計算法を使うだけ
+                                </li>
+                                <li>
+                                    未知ベクトル $\bm{\mathrm{x}}$
+                                    から偏微分方程式の近似解を構成する
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            時間微分を含む偏微分方程式の場合
+                            <span class="note small">(次回学習します)</span>
+                            <ul>
+                                <li>
+                                    空間微分をなんらかの方法で近似し,
+                                    偏微分方程式を<strong class="important"
+                                        >連立常微分方程式
+                                        $\frac{\upd\bm{\mathrm{x}}}{\upd
+                                        t}=\bm{f}(\bm{\mathrm{x}},t)$
+                                        に変換</strong
+                                    >する
+                                </li>
+                                <li>あとは常微分方程式の数値解法を使うだけ</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>有限差分法 (FDM)</h2>
+                    <ul>
+                        <li>
+                            計算領域を<strong class="alert">格子点</strong>
+                            ($x=x_0, x_1, \ldots, x_{N-1}$) で分割し,
+                            格子点上の物理量の値 ($\phi_0, \phi_1, \ldots,
+                            \phi_{N-1}$) だけに注目する
+                        </li>
+                    </ul>
+                    <div class="flex-box">
+                        <div style="width: 40%">
+                            <figure style="width: 120%; margin: auto -10%">
+                                <img src="./fig/grid.svg" alt="有限差分法" />
+                            </figure>
+                        </div>
+                        <p>&rarr;</p>
+                        <div style="width: 40%">
+                            <figure style="width: 120%; margin: auto -10%">
+                                <img src="./fig/grid_2.svg" alt="有限差分法" />
+                            </figure>
+                        </div>
+                    </div>
+                    <ul class="fragment">
+                        <li>
+                            すべての格子点上で,
+                            解きたい偏微分方程式の空間微分を差分に置き換えた式をつくる
+                            (式が $N$ 本できる)
+                            <ul>
+                                <li>
+                                    2次精度の差分 (等間隔の格子の場合:
+                                    $x_i=x_0+i\Updelta x$)
+                                    <div
+                                        class="math-box"
+                                        style="font-size: 75%; width: 70%"
+                                    >
+                                        \[\left.\dfrac{\uppartial
+                                        \phi}{\uppartial
+                                        x}\right|_{x=x_i}\approx\dfrac{\phi_{i+1}-\phi_{i-1}}{2\Updelta
+                                        x}\,,\qquad\left.\dfrac{\uppartial^2\phi}{\uppartial
+                                        x^2}\right|_{x=x_i}\approx\dfrac{\phi_{i+1}-2\phi_i+\phi_{i-1}}{(\Updelta
+                                        x)^2}\]
+                                    </div>
+                                </li>
+                            </ul>
+                            <ul>
+                                <li>
+                                    $N$ 次元の未知ベクトル:
+                                    $\bm{\mathrm{x}}={}^t(\phi_0,
+                                    \phi_1,\phi_2,\ldots,\phi_{N-1})$
+                                </li>
+                                <li>
+                                    計算領域をはみ出した点の値 ($\phi_{-1}$ や
+                                    $\phi_N$ など) が必要になったら,
+                                    境界条件を使って対処する
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>拡散方程式</h2>
+                    <ul style="margin-left: -2%">
+                        <li>
+                            ある物質の濃度を $c(x,y,z,t)$, その物質の流れを
+                            $\bm{q}_c(x,y,z,t)$ とする.
+                            物質は濃度が高いところから低いところへ流れる
+                            \[\bm{q}_c=-D\grad c\qquad\mathrm{(フィックの法則
+                            \,(等方的))}\]
+                        </li>
+                        <li class="fragment" data-fragment-index="1">
+                            物質の流れが集まっている ($\div\bm{q}_c&lt;0$)
+                            ところでは, 時間とともに濃度が高くなる
+                            \[\frac{\uppartial c}{\uppartial
+                            t}=-\div\bm{q}_c+S_c=\div(D\grad c)+S_c\] $S_c$:
+                            化学反応などで物質が生成 (消滅) する効果
+                        </li>
+                        <li class="fragment">
+                            温度 $T(x,y,z,t)$ についても同様の式が成り立つ
+                            \[\begin{align*} \bm{q}_T&=-k\grad
+                            T\qquad\mathrm{(フーリエの法則\,(等方的))}\\
+                            C\frac{\uppartial T}{\uppartial
+                            t}&=-\div\bm{q}_T+S_T=\div(k\grad T)+S_T
+                            \end{align*} \] $\bm{q}_T$ :熱の流れ, $C$:
+                            単位体積あたりの熱容量, $S_T$: 内部発熱
+                        </li>
+                    </ul>
+                    <figure
+                        class="fragment"
+                        data-fragment-index="1"
+                        style="
+                            position: absolute;
+                            right: -10%;
+                            bottom: 24%;
+                            width: 30%;
+                        "
+                    >
+                        <img src="./fig/diffusion.webp" alt="拡散方程式" />
+                    </figure>
+                </section>
+
+                <section data-state="part1">
+                    <h2>定常な場合の拡散方程式</h2>
+                    <ul>
+                        <li>
+                            初期状態から十分長い時間が経って,
+                            時間変化が起こらなくなったときのことを考える
+                            <ul>
+                                <li>
+                                    $\dfrac{\uppartial c}{\uppartial t}=0$ より
+                                    $0=\div(D\grad c)+S_c$
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            さらに, 拡散係数 $D$ が空間的に一様な場合は
+                            $\nabla^2c=-\dfrac{S_c}{D}$
+                            <ul>
+                                <li>
+                                    生成項 $S_c$ が $c$ の関数ではない場合,
+                                    この偏微分方程式はポアソン方程式 (楕円型)
+                                    になる
+                                </li>
+                                <li class="note small">
+                                    今日は,
+                                    この問題のシミュレーションについて学習します
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment" style="margin-right: -1%">
+                            同様の偏微分方程式が現れる他の現象の例
+                            <ul>
+                                <li>定常熱伝導: $\nabla^2T=-S_T/k$</li>
+                                <li>
+                                    電荷密度 $\rho_e$ がつくる静電ポテンシャル:
+                                    $\nabla^2\phi_e=-\rho_e/\varepsilon_0$
+                                </li>
+                                <li>
+                                    質量密度 $\rho$ がつくる重力ポテンシャル:
+                                    $\nabla^2\phi_g=4\pi G\rho$
+                                </li>
+                                <li>
+                                    非圧縮・渦なし流れの速度ポテンシャル:
+                                    $\nabla^2\phi_v=0$
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>演習の題材</h2>
+                    <ul>
+                        <li>
+                            屋内の高い $\ce{CO2}$ 濃度は,
+                            眠気を誘発することが<br />指摘されている
+                            <span style="font-size: 53%"
+                                >(東北大学プレスリリース:
+                                <a
+                                    href="https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv-press20240903_01web_sleep.pdf"
+                                    target="_blank"
+                                    >https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv-press20240903_01web_sleep.pdf</a
+                                >)</span
+                            >
+                        </li>
+                        <li class="fragment">
+                            換気の重要性を調べるため, 屋内の $\ce{CO2}$ 濃度
+                            $c(x,y,z,t)$ を拡散方程式でモデル化してみましょう
+                            <ul>
+                                <li>
+                                    屋内にいる人は, 単位時間あたり一定量の
+                                    $\ce{CO2}$
+                                    を含んだ呼気を排出し続けると仮定する
+                                </li>
+                                <li>
+                                    人は動き回らないと仮定する. また,
+                                    人の分布を連続関数で近似する: $x, y$
+                                    を水平方向, $z$ を高さ方向として
+                                    $S_c=S_0(x,y)$
+                                </li>
+
+                                <li>
+                                    十分長い時間が経過し,
+                                    定常状態に達した状況を考える
+                                </li>
+                                <li>簡単のため, 空気の流れの影響は無視する</li>
+                                <li>
+                                    高さ方向の $\ce{CO2}$
+                                    濃度の変化や重力の影響も無視する
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            よって, 解くべき式は
+                            <strong class="alert"
+                                >$\dfrac{\uppartial^2 c(x,y)}{\uppartial
+                                x^2}+\dfrac{\uppartial^2 c(x,y)}{\uppartial
+                                y^2}=-\dfrac{S_0(x,y)}{D}$</strong
+                            >
+                        </li>
+                    </ul>
+                    <figure
+                        style="
+                            position: absolute;
+                            top: -7%;
+                            right: 0%;
+                            width: 17%;
+                        "
+                    >
+                        <img
+                            src="./fig/kaisya_shigoto_nemui_man.webp"
+                            alt="演習の題材"
+                        />
+                    </figure>
+                </section>
+
+                <section data-state="part1">
+                    <h2>[例題1] まずは簡単な場合</h2>
+                    <figure style="margin: -2% auto">
+                        <img
+                            src="./fig/enshu_1d.svg"
+                            style="width: 75%"
+                            alt="1次元の拡散方程式の例題"
+                        />
+                    </figure>
+                    <ul>
+                        <li>
+                            細長い部屋を考える. この部屋を1次元で近似し,
+                            人は部屋の中に均一に分布しているとする
+                            ($S_0=\mathrm{定数}$) &ensp;&rarr;&ensp;
+                            <strong class="alert"
+                                >$\dfrac{\upd^2 c(x)}{\upd
+                                x^2}=-\dfrac{S_0}{D}$</strong
+                            >
+                        </li>
+                        <li class="fragment">
+                            部屋の一方は窓が開いており, 外気の $\ce{CO2}$
+                            濃度と等しい
+                            <ul>
+                                <li>境界条件: $c=c_\text{out}$ ($x=0$)</li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            部屋のもう一方には壁があり, $\ce{CO2}$ の流れはない
+                            <ul>
+                                <li>
+                                    境界条件: $-D\dfrac{\upd c}{\upd x}=0$
+                                    ($x=L$)
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            この場合の解析解は
+                            $c(x)=c_\text{out}+\dfrac{S_0}{2D}x(2L-x)$
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>[例題1] 有限差分法を適用</h2>
+                    <div class="flex-box">
+                        <div style="width: 50%">
+                            <figure>
+                                <img
+                                    src="./fig/enshu_1d_grid.svg"
+                                    alt="有限差分法"
+                                />
+                            </figure>
+                        </div>
+                        <div style="width: 50%">
+                            <p class="small">
+                                格子点: $x_0, x_1, \ldots, x_{N-1}$ ($x_0=0$,
+                                $x_{N-1}=L$)<br />
+                                格子点上の $\ce{CO2}$ 濃度: $c_0, c_1, \ldots,
+                                c_{N-1}$<br />
+                                $N$ 次元未知ベクトル: $\bm{\mathrm{x}}={}^t(c_0,
+                                c_1, \ldots, c_{N-1})$
+                            </p>
+                        </div>
+                    </div>
+                    <ul>
+                        <li class="fragment">
+                            各格子点上で,
+                            解きたい微分方程式に対し2階中心差分を適用
+                            <div class="flex-box">
+                                <div style="width: 35%">
+                                    \[\dfrac{\upd^2 c(x)}{\upd
+                                    x^2}=-\dfrac{S_0}{D}\]
+                                </div>
+                                <p>&rarr;</p>
+                                <div style="width: 65%; font-size: 75%">
+                                    \[\begin{align*}
+                                    \frac{c_1-2c_0+\textcolor{blue}{c_{-1}}}{(\Updelta
+                                    x)^2}&=-\frac{S_0}{D}\qquad (x=x_0)\\
+                                    \frac{c_2-2c_1+c_{0}}{(\Updelta
+                                    x)^2}&=-\frac{S_0}{D}\qquad (x=x_1)\\
+                                    &\,\,\,\vdots\\
+                                    \frac{c_{i+1}-2c_i+c_{i-1}}{(\Updelta
+                                    x)^2}&=-\frac{S_0}{D}\qquad (x=x_i)\\
+                                    &\,\,\,\vdots\\
+                                    \frac{\textcolor{blue}{c_{N}}-2c_{N-1}+c_{N-2}}{(\Updelta
+                                    x)^2}&=-\frac{S_0}{D}\qquad
+                                    (x=x_{N-1})\end{align*}\]
+                                </div>
+                            </div>
+                        </li>
+                        <li class="fragment">
+                            計算領域をはみ出した点の値
+                            ($\textcolor{blue}{c_{-1}}$,
+                            $\textcolor{blue}{c_{N}}$) の対処が必要
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>
+                        [例題1]
+                        <span style="color: deepskyblue">開いた窓</span
+                        >がある位置での境界条件
+                    </h2>
+                    <div class="flex-box">
+                        <div style="width: 50%">
+                            <figure>
+                                <img
+                                    src="./fig/enshu_1d.svg"
+                                    alt="1次元の拡散方程式の例題"
+                                />
+                            </figure>
+                        </div>
+                        <div style="width: 50%">
+                            <figure>
+                                <img
+                                    src="./fig/enshu_1d_grid.svg"
+                                    alt="有限差分法"
+                                />
+                            </figure>
+                        </div>
+                    </div>
+
+                    <ul>
+                        <li>
+                            $x=x_0=0$ では, 外気の $\ce{CO2}$ 濃度と等しく
+                            $c(x_0)=c_0=c_\text{out}$
+                        </li>
+                        <li class="fragment" data-fragment-index="1">
+                            境界上で未知関数の値が与えられている境界条件を<strong
+                                class="alert"
+                                >ディリクレ境界条件</strong
+                            >
+                            (第1種境界条件, 固定境界条件) という
+                        </li>
+                    </ul>
+                    <div class="flex-box">
+                        <div style="width: 55%">
+                            <ul>
+                                <li class="fragment" data-fragment-index="2">
+                                    このとき, 実は $x=x_0$
+                                    での差分式を使う必要はない
+                                    ($\textcolor{blue}{c_{-1}}$ の対処は不要)
+                                </li>
+                                <li class="fragment" data-fragment-index="3">
+                                    $x=x_1$ での差分式で $c_0=c_\text{out}$
+                                    を代入
+                                </li>
+                                <li class="fragment" data-fragment-index="4">
+                                    <strong class="important"
+                                        >未知ベクトルの次元が1つ小さく</strong
+                                    >なって, $(N-1)$ 次元に
+                                    $\bm{\mathrm{x}}={}^t(c_1, \ldots, c_{N-1})$
+                                </li>
+                            </ul>
+                        </div>
+                        <div
+                            style="width: 45%; font-size: 70%; margin-top: -2%"
+                            class="fragment"
+                            data-fragment-index="3"
+                        >
+                            \[\begin{align*}
+                            \cancel{\frac{c_1-2c_0+\textcolor{blue}{c_{-1}}}{(\Updelta
+                            x)^2}}&=\cancel{-\frac{S_0}{D}}\qquad (x=x_0)\\
+                            \frac{c_2-2c_1+\textcolor{red}{c_\text{out}}}{(\Updelta
+                            x)^2}&=-\frac{S_0}{D}\qquad (x=x_1)\\
+                            &\,\,\,\vdots\\
+                            \frac{c_{i+1}-2c_i+c_{i-1}}{(\Updelta
+                            x)^2}&=-\frac{S_0}{D}\qquad (x=x_i)\\
+                            &\,\,\,\vdots\\
+                            \frac{\textcolor{blue}{c_{N}}-2c_{N-1}+c_{N-2}}{(\Updelta
+                            x)^2}&=-\frac{S_0}{D}\qquad
+                            (x=x_{N-1})\end{align*}\]
+                        </div>
+                    </div>
+                </section>
+
+                <section data-state="part1">
+                    <h2>
+                        [例題1]
+                        <span style="color: darksalmon">壁</span
+                        >がある位置での境界条件
+                    </h2>
+                    <div class="flex-box" style="margin-top: -1%">
+                        <div style="width: 50%">
+                            <figure>
+                                <img
+                                    src="./fig/enshu_1d.svg"
+                                    alt="1次元の拡散方程式の例題"
+                                />
+                            </figure>
+                        </div>
+                        <div style="width: 50%">
+                            <figure>
+                                <img
+                                    src="./fig/enshu_1d_grid.svg"
+                                    alt="有限差分法"
+                                />
+                            </figure>
+                        </div>
+                    </div>
+
+                    <ul>
+                        <li>
+                            $x=x_{N-1}=L$ では $\ce{CO2}$ の流れがなく,
+                            $\left.\dfrac{\upd c}{\upd x}\right|_{x=x_{N-1}}=0$
+                        </li>
+                        <li class="fragment" data-fragment-index="1">
+                            境界上で未知関数の微分値が与えられている境界条件を<strong
+                                class="alert"
+                                >ノイマン境界条件</strong
+                            >
+                            (第2種境界条件) という
+                        </li>
+                    </ul>
+                    <div class="flex-box">
+                        <div style="width: 55%">
+                            <ul>
+                                <li class="fragment" data-fragment-index="2">
+                                    境界条件を2階中心差分と同じ精度の1階中心差分で近似
+                                    \[0=\left.\frac{\upd c}{\upd
+                                    x}\right|_{x=x_{N-1}}\approx\frac{c_{N}-c_{N-2}}{2\Updelta
+                                    x}\]
+                                </li>
+                                <li class="fragment" data-fragment-index="3">
+                                    よって, $x=x_{N-1}$ での差分式で,
+                                    $c_{N}=c_{N-2}$ とすれば良い ($c_N$
+                                    の対処が解決)
+                                </li>
+                            </ul>
+                        </div>
+                        <div
+                            style="width: 45%; font-size: 70%"
+                            class="fragment"
+                            data-fragment-index="3"
+                        >
+                            \[\begin{align*}
+                            \frac{c_2-2c_1+c_\text{out}}{(\Updelta
+                            x)^2}&=-\frac{S_0}{D}\qquad (x=x_1)\\
+                            &\,\,\,\vdots\\
+                            \frac{c_{i+1}-2c_i+c_{i-1}}{(\Updelta
+                            x)^2}&=-\frac{S_0}{D}\qquad (x=x_i)\\
+                            &\,\,\,\vdots\\
+                            \frac{\textcolor{red}{c_{N-2}}-2c_{N-1}+c_{N-2}}{(\Updelta
+                            x)^2}&=-\frac{S_0}{D}\qquad
+                            (x=x_{N-1})\end{align*}\]
+                        </div>
+                    </div>
+                </section>
+
+                <section data-state="part1">
+                    <h2>[例題1] 行列の形に整理</h2>
+                    <ul>
+                        <li>ここまでで得られた式を整理すると</li>
+                    </ul>
+                    <div class="flex-box" style="font-size: 65%">
+                        <div style="width: 30%">
+                            \[\begin{align*}
+                            c_2-2c_1+c_\text{out}&=-\frac{S_0}{D}(\Updelta
+                            x)^2\qquad \\ &\,\,\,\vdots\\
+                            c_{i+1}-2c_i+c_{i-1}&=-\frac{S_0}{D}(\Updelta
+                            x)^2\qquad\\ &\,\,\,\vdots\\
+                            -2c_{N-1}+2c_{N-2}&=-\frac{S_0}{D}(\Updelta
+                            x)^2\qquad\end{align*}\]
+                        </div>
+                        <p>&emsp;&rarr;&emsp;</p>
+                        <div style="width: 75%">
+                            \[\begin{pmatrix}-2 & 1 & 0 & 0 & 0 & \cdots\\ 1 &
+                            -2 & 1 & 0 & 0 & \cdots\\ 0 & 1 & -2 & 1 &
+                            0&\cdots\\ & & & \ddots\\ & \cdots & 0 & 1 & -2 & 1
+                            & 0 \\ & \cdots & 0 & 0 & 1 & -2 & 1 \\ & \cdots & 0
+                            & 0 & 0 & 2 & -2 \end{pmatrix}\begin{pmatrix}c_1 \\
+                            c_2 \\ c_3 \\ \vdots \\ c_{N-3} \\ c_{N-2} \\
+                            c_{N-1}\end{pmatrix}=\begin{pmatrix}-(S_0/D)(\Updelta
+                            x)^2-c_\text{out} \\ -(S_0/D)(\Updelta x)^2 \\
+                            -(S_0/D)(\Updelta x)^2 \\ \vdots \\
+                            -(S_0/D)(\Updelta x)^2 \\ -(S_0/D)(\Updelta x)^2 \\
+                            -(S_0/D)(\Updelta x)^2\end{pmatrix}\]
+                        </div>
+                    </div>
+                    <ul>
+                        <li class="fragment">
+                            あとは $\mathsf{A}\bm{\mathrm{x}}=\bm{b}$ の
+                            $(N-1)\times(N-1)$ 行列 $\mathsf{A}$ と $(N-1)$
+                            次元ベクトル $\bm{b}$ をプログラムコード内で作成し,
+                            なんらかの数値計算法で $\bm{\mathrm{x}}$ を解くだけ
+                            <ul>
+                                <li>
+                                    この行列 $\mathsf{A}$ のように,
+                                    対角成分とその隣の成分にだけ非ゼロの値がある行列を<strong
+                                        class="alert"
+                                        >三重対角行列</strong
+                                    >
+                                    (<strong class="alert">帯行列</strong>)
+                                    という
+                                </li>
+                                <li>
+                                    帯行列の非ゼロの成分のみを取り出し,
+                                    計算コストを削減できる方法もある
+                                    (トーマスアルゴリズム).
+                                    <span class="note small">今回は省略</span>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <h2>プログラムコードの配布</h2>
+                    <ul>
+                        <li>
+                            GitHub (<a
+                                href="https://github.com/r-nakashima-geophysics/2026-sogoenshu2"
+                                target="_blank"
+                                >https://github.com/r-nakashima-geophysics/2026-sogoenshu2</a
+                            >) にアップロードしている
+                            macro_2nd_diffusion1d.ipynb
+                            をダウンロードしてください
+                        </li>
+                        <li>
+                            git pull でも可
+                            <pre><code class="language-sh">git remote -v # リモートリポジトリ (origin) の確認
+git pull origin main</code></pre>
+                        </li>
+                        <li class="fragment">
+                            このプログラムコードでは, 連立一次方程式
+                            $\mathsf{A}\bm{\mathrm{x}}=\bm{b}$ を解くために
+                            Numpy ライブラリの numpy.linalg.solve
+                            関数を使用しています
+                            <ul>
+                                <li>
+                                    <a
+                                        href="https://numpy.org/doc/2.5/reference/generated/numpy.linalg.solve.html"
+                                        target="_blank"
+                                        >NumPy 公式ドキュメント</a
+                                    >
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part1">
+                    <div class="flex-box">
+                        <div style="width: 65%">
+                            <h2>演習</h2>
+                            <ul>
+                                <li>
+                                    <b>[演習2-1]</b> macro_2nd_diffusion1d.ipynb
+                                    の中の係数行列 $\mathsf{A}$ を作成する関数
+                                    create_a を完成させてください
+                                </li>
+                            </ul>
+                        </div>
+                        <div style="width: 35%">
+                            <figure style="margin-top: -10%">
+                                <img
+                                    src="./fig/enshu_1d_ans.webp"
+                                    alt="1次元の拡散方程式のシミュレーション"
+                                    style="width: 80%"
+                                />
+                            </figure>
+                        </div>
+                    </div>
+                    <ul>
+                        <li class="fragment" data-fragment-index="1">
+                            <b>[演習2-2]</b>
+                            <u>
+                                演習2-1で作成したプログラムコードを別の「セル」にコピーした後 </u
+                            >, $x=0$, $L$ の両方に<span
+                                style="color: deepskyblue"
+                                >開いた窓</span
+                            >があった場合のシミュレーションへと書き換えてみてください
+                            <ul>
+                                <li>
+                                    ディリクレ境界条件にすると,
+                                    未知ベクトルの次元が1つ小さくなることに注意
+                                    (今の場合, $\bm{\mathrm{x}}={}^t(c_1,
+                                    \ldots, c_{N-2})$ の $(N-2)$ 次元ベクトル)
+                                </li>
+                                <li>
+                                    解析解を与える関数 analytical_solution
+                                    なども変更してください
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <figure
+                        style="margin-top: -1%"
+                        class="fragment"
+                        data-fragment-index="1"
+                    >
+                        <img
+                            src="./fig/enshu_1d_2.svg"
+                            alt="1次元の拡散方程式の例題"
+                            style="width: 55%"
+                        />
+                    </figure>
+                </section>
+
+                <section data-state="part2">
+                    <div class="flex-box">
+                        <div style="width: 60%">
+                            <h2>[例題2] 2次元の場合</h2>
+                            <ul>
+                                <li>
+                                    床面が1辺の長さ $L$
+                                    の正方形で近似できる部屋を考える
+                                    <ul>
+                                        <li>
+                                            $y=L$ ($0\leq x\leq L$) に<span
+                                                style="color: deepskyblue"
+                                                >開いた窓</span
+                                            >, 他は<span
+                                                style="color: darksalmon"
+                                                >壁</span
+                                            >
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="fragment" data-fragment-index="1">
+                                    人は均一に分布 ($S_0=\text{定数}$)
+                                    \[\dfrac{\uppartial^2 c(x,y)}{\uppartial
+                                    x^2}+\dfrac{\uppartial^2 c(x,y)}{\uppartial
+                                    y^2}=-\dfrac{S_0}{D}\]
+                                </li>
+                                <li class="fragment" data-fragment-index="2">
+                                    $x$ 方向の格子点を $x_0, x_1, \ldots,
+                                    x_{N-1}$, $y$ 方向の格子点を $y_0, y_1,
+                                    \ldots, y_{N-1}$ とする (等間隔の格子:
+                                    $\Updelta x=\Updelta y$)
+                                    <ul>
+                                        <li>
+                                            格子点 $(x_i, y_j)$ 上の $\ce{CO2}$
+                                            濃度を $c_{i,j}$ とする
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        <div style="width: 40%">
+                            <figure>
+                                <img
+                                    src="./fig/enshu_2d.svg"
+                                    alt="2次元の拡散方程式の例題"
+                                />
+                            </figure>
+                            <figure class="fragment" data-fragment-index="2">
+                                <img
+                                    src="./fig/enshu_2d_grid.svg"
+                                    alt="有限差分法"
+                                />
+                            </figure>
+                        </div>
+                    </div>
+                </section>
+
+                <section data-state="part2">
+                    <h2>[例題2] 有限差分法を適用</h2>
+                    <ul>
+                        <li>
+                            格子点 $(x_i, y_j)$ 上で,
+                            解きたい偏微分方程式に対し<br />2階中心差分を適用すると
+                            \[\begin{align*} &\dfrac{\uppartial^2
+                            c(x,y)}{\uppartial x^2}+\dfrac{\uppartial^2
+                            c(x,y)}{\uppartial y^2}=-\dfrac{S_0}{D}\\
+                            &\quad\rightarrow\quad\frac{c_{i+1,j}-2c_{i,j}+c_{i-1,j}}{\Updelta
+                            x^2}+\frac{c_{i,j+1}-2c_{i,j}+c_{i,j-1}}{\Updelta
+                            y^2}=-\frac{S_0}{D}\end{align*}\]
+                        </li>
+                        <li class="fragment">
+                            1次元の場合と同様に,
+                            すべての格子点で差分式をつくると式が $N^2$ 本できる
+                            <ul>
+                                <li>
+                                    $N^2$ 次元の未知ベクトルは
+                                    $\bm{\mathrm{x}}={}^t(c_{0,0},c_{1,0},\ldots,c_{N-1,0},c_{0,1},\ldots,c_{N-1,N-1})$
+                                </li>
+                                <li>
+                                    $c_{i+1,j}$ と $c_{i,j}$ は隣だが,
+                                    $c_{i,j+1}$ と $c_{i,j}$ は $N$
+                                    個離れていることに注意
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            少し考えると $\mathsf{A}\bm{\mathrm{x}}=\bm{b}$
+                            の形にすることもできるが,
+                            <strong class="alert">反復法</strong
+                            >を利用すれば行列 $\mathsf{A}$ とベクトル $\bm{b}$
+                            を明示的につくらずに $\bm{\mathrm{x}}$ を計算できる
+                        </li>
+                    </ul>
+                    <figure style="position: absolute; right: -6%; top: 12%">
+                        <img
+                            src="./fig/stencil.svg"
+                            alt="ステンシル"
+                            style="width: 90%"
+                        />
+                    </figure>
+                </section>
+
+                <section data-state="part2">
+                    <h2>線形方程式系の数値解法 (反復法)</h2>
+                    <ul>
+                        <li>
+                            説明のため, ここでは正方行列 $\mathsf{A}$ が
+                            $3\times 3$ だった場合を考える
+                            <ul>
+                                <li>
+                                    正方行列は以下のように分解できる
+                                    <div style="font-size: 85%">
+                                        \[\begin{aligned}\begin{pmatrix} a_{11}
+                                        & a_{12} & a_{13} \\ a_{21} & a_{22} &
+                                        a_{23} \\ a_{31} & a_{32} & a_{33}
+                                        \end{pmatrix}\,&=\,\begin{pmatrix} 0 & 0
+                                        & 0 \\ a_{21} & 0 & 0 \\ a_{31} & a_{32}
+                                        & 0 \end{pmatrix}+\begin{pmatrix} a_{11}
+                                        & 0 & 0 \\ 0 & a_{22} & 0 \\ 0 & 0 &
+                                        a_{33} \end{pmatrix}+\begin{pmatrix} 0 &
+                                        a_{12} & a_{13} \\ 0 & 0 & a_{23} \\ 0 &
+                                        0 & 0 \end{pmatrix}\\
+                                        \,&=\,\mathsf{L}+\mathsf{D}+\mathsf{U}\end{aligned}\]
+                                    </div>
+                                    ここで, $\mathsf{L}$ は下三角行列,
+                                    $\mathsf{D}$ は対角行列, $\mathsf{U}$
+                                    は上三角行列
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            線形方程式系 $\bm{b}=\mathsf{A}\bm{\mathrm{x}}$
+                            を変形すると,
+                            $\bm{\mathrm{x}}\,=\,\mathsf{D}^{-1}[\bm{b}-(\mathsf{L}+\mathsf{U})\bm{\mathrm{x}}]$
+                            と書ける
+                            <ul>
+                                <li>
+                                    この式は, 両辺に未知ベクトル
+                                    $\bm{\mathrm{x}}$ が含まれてしまっているが,
+                                    「右辺の $\bm{\mathrm{x}}$ に
+                                    $\bm{\mathrm{x}}$
+                                    の推定値を代入して右辺を計算すると,
+                                    より正しい近似解が求められる式」だと解釈しても良い
+                                </li>
+                                <li class="fragment">
+                                    この操作を $\bm{\mathrm{x}}$
+                                    の値が収束するまで繰り返すと,
+                                    必要な精度の近似解が得られる
+                                    <span class="note small"
+                                        >(場合によっては収束しないこともある)</span
+                                    >
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>ヤコビ法</h2>
+                    <ul>
+                        <li>
+                            反復の式:
+                            $\bm{\mathrm{x}}\,=\,\mathsf{D}^{-1}[\bm{b}-(\mathsf{L}+\mathsf{U})\bm{\mathrm{x}}]$
+                            <ul>
+                                <li>
+                                    初期推定値を $\bm{\mathrm{x}}^{(0)}$ として,
+                                    $\cdots\to \bm{\mathrm{x}}^{(k)} \to
+                                    \bm{\mathrm{x}}^{(k+1)} \to \cdots$
+                                    と反復する
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="fragment">
+                            <strong class="alert">ヤコビ法</strong>:
+                            $\bm{\mathrm{x}}$ の全ての成分を同時に更新する
+                            \[\bm{\mathrm{x}}^{(k+1)}=\mathsf{D}^{-1}\left[\bm{b}-(\mathsf{L}+\mathsf{U})\bm{\mathrm{x}}^{(k)}\right]\]
+                            成分で書き下すと \[\begin{aligned}
+                            \mathrm{x}_1^{(k+1)} &= a_{11}^{-1}\left(b_1
+                            \phantom{-a_{nn}\mathrm{x}_n^{(k)}} -
+                            a_{12}\mathrm{x}_2^{(k)} -
+                            a_{13}\mathrm{x}_3^{(k)}\right)\\
+                            \mathrm{x}_2^{(k+1)} &= a_{22}^{-1}\left(b_2 -
+                            a_{21}{\mathrm{x}_1^{(k)}}
+                            \phantom{-a_{nn}\mathrm{x}_n^{(k)}} -
+                            a_{23}\mathrm{x}_3^{(k)}\right)\\
+                            \mathrm{x}_3^{(k+1)} &= a_{33}^{-1}\left(b_3 -
+                            a_{31}{\mathrm{x}_1^{(k)}} -
+                            a_{32}{\mathrm{x}_2^{(k)}}\phantom{-a_{nn}\mathrm{x}_n^{(k)}}\right)
+                            \end{aligned}\]
+                            <ul>
+                                <li class="fragment">
+                                    $\bm{\mathrm{x}}^{(k+1)}$ の計算には,
+                                    前の推定値 $\bm{\mathrm{x}}^{(k)}$
+                                    しか使わないので並列計算と相性が良い
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>ガウス・ザイデル法</h2>
+                    <ul>
+                        <li>
+                            <strong class="alert">ガウス・ザイデル法</strong>:
+                            $\bm{\mathrm{x}}$ の第1成分から順に1つずつ更新し,
+                            新しい推定値を利用できる場合はなるべく利用する
+                            \[\bm{\mathrm{x}}^{(k+1)}=\mathsf{D}^{-1}\left[\bm{b}-\mathsf{L}\bm{\mathrm{x}}^{(k+1)}-\mathsf{U}\bm{\mathrm{x}}^{(k)}\right]\]
+                            成分で書き下すと \[\begin{aligned}
+                            \textcolor{red}{\mathrm{x}_1^{(k+1)}} &=
+                            a_{11}^{-1}\left(b_1
+                            \phantom{-a_{nn}\mathrm{x}_n^{(k+1)}\quad} -
+                            a_{12}\mathrm{x}_2^{(k)} -
+                            a_{13}\mathrm{x}_3^{(k)}\right)\\
+                            \textcolor{blue}{\mathrm{x}_2^{(k+1)}} &=
+                            a_{22}^{-1}\left(b_2 -
+                            a_{21}\textcolor{red}{\mathrm{x}_1^{(k+1)}}
+                            \phantom{-a_{nn}\mathrm{x}_n^{(k+1)}} -
+                            a_{23}\mathrm{x}_3^{(k)}\right)\\
+                            \mathrm{x}_3^{(k+1)} &= a_{33}^{-1}\left(b_3 -
+                            a_{31}\textcolor{red}{\mathrm{x}_1^{(k+1)}} -
+                            a_{32}\textcolor{blue}{\mathrm{x}_2^{(k+1)}}\phantom{-a_{nn}\mathrm{x}_n^{(k)}}\right)
+                            \end{aligned}\]
+                            <ul>
+                                <li class="fragment">
+                                    並列計算には不向きだが,
+                                    ヤコビ法を直列計算した場合より速く収束しやすい
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>SOR 法</h2>
+                    <ul>
+                        <li>
+                            <strong class="alert">SOR 法</strong>
+                            (<strong class="alert">逐次加速緩和法</strong>):
+                            ガウス・ザイデル法における値の更新を過剰に行うことでもっと速い収束をねらう
+                            \[\begin{aligned}\bm{\mathrm{y}}^{(k+1)}&=\mathsf{D}^{-1}\left[\bm{b}-\mathsf{L}\bm{\mathrm{x}}^{(k+1)}-\mathsf{U}\bm{\mathrm{x}}^{(k)}\right]\\
+                            \bm{\mathrm{x}}^{(k+1)}&=(1-\omega_\text{SOR})\bm{\mathrm{x}}^{(k)}+\omega_\text{SOR}\bm{\mathrm{y}}^{(k+1)}\qquad(0\lt\omega_\text{SOR}\lt2)
+                            \end{aligned} \]
+                            <ul>
+                                <li>
+                                    $\omega_\text{SOR}=1$ の場合は,
+                                    普通のガウス・ザイデル法
+                                </li>
+                                <li class="fragment">
+                                    $0\lt\omega_\text{SOR}\lt1$
+                                    の場合は収束が遅くなってしまうが,
+                                    普通のガウス・ザイデル法では収束しなかった場合でも収束することがある
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>[例題2] SOR 法を使う</h2>
+                    <ul>
+                        <li>
+                            格子点 $(x_i, y_j)$ での差分式
+                            \[\frac{c_{i+1,j}-2c_{i,j}+c_{i-1,j}}{\Updelta
+                            x^2}+\frac{c_{i,j+1}-2c_{i,j}+c_{i,j-1}}{\Updelta
+                            y^2}=-\frac{S_0}{D}\]
+                            <ul>
+                                <li>
+                                    この式を $c_{i,j}$ を求める形の式へと変形し,
+                                    反復計算に利用する
+                                    \[c_{i,j}=\frac{\dfrac{c_{i+1,j}+c_{i-1,j}}{\Updelta
+                                    x^2}+\dfrac{c_{i,j+1}+c_{i,j-1}}{\Updelta
+                                    y^2}+\dfrac{S_0}{D}}{\dfrac{2}{\Updelta
+                                    x^2}+\dfrac{2}{\Updelta y^2}}\]
+                                </li>
+                                <li class="fragment">
+                                    $\bm{\mathrm{x}}={}^t(c_{0,0},c_{1,0},\ldots,
+                                    c_{N-1,N-1})$ の適当な初期推定値から始めて,
+                                    $c_{0,0}$ から順に値を更新していけば良い
+                                    <ul>
+                                        <li class="note small">
+                                            ただし,
+                                            配布するプログラムコードでは,
+                                            最初に内部の格子点 ($1\leq i\leq
+                                            N-2$, $1\leq j\leq N-2$) を SOR
+                                            法で更新した後,
+                                            境界条件を用いて境界上の格子点の値を更新しています
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>演習</h2>
+                    <ul>
+                        <li>
+                            GitHub (<a
+                                href="https://github.com/r-nakashima-geophysics/2026-sogoenshu2"
+                                target="_blank"
+                                >https://github.com/r-nakashima-geophysics/2026-sogoenshu2</a
+                            >) にアップロードしている
+                            macro_2nd_diffusion2d.ipynb
+                            をダウンロードしてください
+                        </li>
+                        <li class="fragment">
+                            <b>[演習2-3]</b> $\ce{CO2}$ の生成項 $S_0$
+                            が一定ではなく, 空間依存性 $S_0(x, y)$ をもつように
+                            macro_2nd_diffusion2d.ipynb を変更してみてください
+                            <div class="flex-box">
+                                <figure style="width: 50%">
+                                    <img
+                                        src="./fig/macro_2nd_diffusion2d_example1.webp"
+                                        alt="2次元の拡散方程式のシミュレーション"
+                                    />
+                                </figure>
+                                <figure style="width: 50%">
+                                    <img
+                                        src="./fig/macro_2nd_diffusion2d_example2.webp"
+                                        alt="2次元の拡散方程式のシミュレーション"
+                                    />
+                                </figure>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part2">
+                    <h2>配布したプログラムコードの注意</h2>
+                    <ul>
+                        <li>
+                            場合によっては,
+                            正しくなさそうな結果で反復計算が止まってしまうかもしれません
+                            <ul>
+                                <li>
+                                    その場合は, SOR 法の設定を変えてみてください
+                                    (TOL をより小さく, MAX_ITER
+                                    をより大きくするなど)
+                                    <pre><code class="language-python">OMEGA_SOR: Final[float] = 1.8   # SOR法の加速パラメータ(0&lt;OMEGA_SOR&lt;2)
+TOL: Final[float] = 10**(-5)    # SOR法の許容誤差(相対誤差)
+MAX_ITER: Final[int] = 1000     # SOR法の最大反復回数</code></pre>
+                                </li>
+                                <li>
+                                    もしくは, $\bm{\mathrm{x}}$
+                                    の初期推定値を変更してみてください
+                                    <pre><code class="language-python" data-line-numbers="1,7-8">def __set_initial_condition(self, x: float, y: float, lx: float, ly: float) -> float:
+                                        
+        if self.__name == 'grid_x':
+            return x
+        elif self.__name == 'grid_y':
+            return y
+        elif self.__name == 'co2':
+            return 1000   # SOR法の初期値
+        elif self.__name == 'src':
+            return func_src(x, y, lx, ly)</code></pre>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part3">
+                    <h2>[再掲] 課題について</h2>
+                    <ul>
+                        <li>
+                            中島担当分 (社会系シミュレーション後半(第3・4回) +
+                            マクロ系シミュレーション; 総合演習2の50/100点)
+                            の課題は<strong class="important">加点方式</strong
+                            >で採点します
+                            <ul>
+                                <li>
+                                    各回ごとに<strong class="alert"
+                                        >小課題</strong
+                                    >を, 社会系とマクロ系の第4回に<strong
+                                        class="alert"
+                                        >最終課題</strong
+                                    >を設定しますが,
+                                    全ての課題を提出する必要はありません
+                                </li>
+                                <li>
+                                    自分ができそうな課題を選択し,
+                                    他の授業の忙しさを加味して戦略的に提出して構いません
+                                </li>
+                                <li>
+                                    小課題を提出せずに最終課題のみ提出する,
+                                    またはその逆もアリです
+                                </li>
+                                <li>
+                                    課題を過剰に提出してもらっても構いませんが,
+                                    点数に上限があります (社会系後半: 17点,
+                                    マクロ系: 33点)
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            レポートは $\LaTeX$ や Microsoft Word などで作成し,
+                            <strong class="important">PDF 形式</strong
+                            >に変換してから BEEF+ に提出してください
+                            <ul>
+                                <li>
+                                    どの課題かわかるように課題番号を明記してください
+                                </li>
+                                <li>
+                                    「短めのレポート」とは,
+                                    文章や数式・図表を合わせて 0.5〜3
+                                    ページくらいをイメージしています
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part3">
+                    <h2>[再掲] 生成AI使用ポリシー</h2>
+                    <ul>
+                        <li>
+                            学部低学年の授業では, (生成AIの力を借りずとも)
+                            理工系・情報系人材が身につけておくべき最低限の知識や能力を修得しました
+                        </li>
+                        <li>
+                            今後は, 生成AIを<strong class="alert"
+                                ><u>適切に</u>使いこなす</strong
+                            >能力も重要になります
+                        </li>
+                        <li>
+                            中島担当分の課題でも生成AIを活用することを<strong
+                                class="important"
+                                >強く推奨します</strong
+                            >
+                            <ul class="small">
+                                <li>
+                                    作成した文章の校正 /
+                                    箇条書きにしたものを文章にしてもらう
+                                </li>
+                                <li>
+                                    手書きの数式をスキャンして $\LaTeX$
+                                    形式に変換 / 式変形の検算
+                                </li>
+                                <li>
+                                    知らなかった・忘れてしまった知識を教えてもらう
+                                    / アイデア出し / 壁打ち
+                                </li>
+                                <li>
+                                    プログラムコードのデバッグやレビュー&emsp;&emsp;など
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            レポートには必ず, 使用した<strong class="alert"
+                                >生成AIモデル</strong
+                            >とその<strong class="alert">用途</strong
+                            >を明記してください (例: 文章校正のため Claude Haiku
+                            5.5 を使用)
+                            <ul>
+                                <li>
+                                    記載がなければ減点します.
+                                    生成AIを使う必要がなかった場合はそのことを明記してください
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            生成AIの出力内容は, 必ず<strong class="important"
+                                >確認・吟味</strong
+                            >してください
+                            <ul>
+                                <li>
+                                    ハルシネーションが含まれている /
+                                    抽象的で内容が薄い文章が続く /
+                                    数式や文が不自然に崩れている等の場合は減点の可能性あり
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </section>
+
+                <section data-state="part3">
+                    <h2>マクロ系シミュレーション第2回小課題</h2>
+                    <ul>
+                        <li>
+                            <b>[課題2-1]</b>
+                            この講義資料内の演習2-1で完成させた部分がわかるコード断片
+                            (スクリーンショット可) と,
+                            それを簡単に説明した短めのレポートを作成してください
+                            [3点]
+                        </li>
+                        <li>
+                            <b>[課題2-2]</b>
+                            この講義資料内の演習2-2における係数行列 $\mathsf{A}$
+                            と定数ベクトル $\bm{b}$ を求めてください.
+                            それらを実装し,
+                            シミュレーション結果を示した短めのレポートを作成してください.
+                            また,
+                            数値的に得られた結果が解析解とよく一致することを,
+                            解析解の導出とともに示してください [7点]
+                        </li>
+                        <li>
+                            <b>[課題2-3]</b>
+                            3パターン以上の $\ce{CO2}$ の生成項の空間分布
+                            $S_0(x,y)$ を考え,
+                            この講義資料内の演習2-3に取り組んでください.
+                            その結果をまとめた短めのレポートを作成してください.
+                            [3点]
+                        </li>
+                        <li>
+                            マクロ系シミュレーション第2回小課題の<strong
+                                class="important"
+                                >提出締切: 2026/12/31 23:59</strong
+                            >
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <script src="../../reveal.js-master/dist/reveal.js"></script>
+        <!-- <script src="../../reveal.js-master/dist/plugin/zoom.js"></script> -->
+        <script src="./main.js"></script>
+        <script src="./sub.js"></script>
+    </body>
+</html>
